@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/painting.dart';
-import 'package:night_reader/features/reader/text_view/measure/document_index.dart';
+import 'package:night_reader_kernel/features/reader/text_view/measure/document_index.dart';
 import 'package:night_reader/features/reader/text_view/pipeline/layout_pipeline.dart';
 import 'package:night_reader_kernel/features/reader/layout/reader_layout_spec.dart';
 import 'package:night_reader_kernel/features/reader/layout/reader_typography.dart';

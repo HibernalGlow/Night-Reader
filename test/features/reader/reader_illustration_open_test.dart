@@ -11,7 +11,7 @@ import 'package:night_reader/core/di/injection.dart';
 import 'package:night_reader/core/models/book/book_chapter.dart';
 import 'package:night_reader/core/storage/book_illustration_storage.dart';
 import 'package:night_reader/core/storage/reader_chapter_content_store.dart';
-import 'package:night_reader/features/reader/text_view/illustration/illustration_images.dart';
+import 'package:night_reader_kernel/features/reader/text_view/illustration/illustration_images.dart';
 
 import '../../support/app_harness.dart';
 

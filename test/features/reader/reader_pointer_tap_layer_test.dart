@@ -2,7 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:night_reader/features/reader/viewport/reader_pointer_tap_layer.dart';
+import 'package:night_reader_kernel/features/reader/viewport/reader_pointer_tap_layer.dart';
 
 /// 正文的點擊層和正文的捲動用同一個觸控門檻：拖動一旦讓正文捲動，放開就
 /// 不再算點擊（不翻頁、不開選單）。

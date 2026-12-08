@@ -7,11 +7,11 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/scheduler.dart';
 import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
-import 'package:night_reader/features/reader/text_view/paragraph/paragraph_cache.dart';
+import 'package:night_reader_kernel/features/reader/text_view/paragraph/paragraph_cache.dart';
 
 import '../geometry/text_geometry.dart';
 import 'package:night_reader_kernel/features/reader/text_view/layout/reader_paragraph_layout.dart';
-import '../measure/measurement_store.dart';
+import 'package:night_reader_kernel/features/reader/text_view/measure/measurement_store.dart';
 import 'package:night_reader_kernel/features/reader/text_view/layout/visual_line_layout_engine.dart';
 import 'budget_governor.dart';
 import 'layout_cost_model.dart';

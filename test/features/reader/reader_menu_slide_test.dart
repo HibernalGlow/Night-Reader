@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:night_reader/core/constant/prefer_key.dart';
 import 'package:night_reader/features/reader/features/brightness/reader_brightness_bar.dart';
 import 'package:night_reader/features/reader/features/menu/reader_bottom_menu.dart';
-import 'package:night_reader/features/reader/features/menu/reader_tap_action.dart';
+import 'package:night_reader_kernel/features/reader/features/menu/reader_tap_action.dart';
 import 'package:night_reader/features/reader/features/menu/reader_top_menu.dart';
 import 'package:night_reader/features/reader/text_view/reader_text_view.dart';
 import 'package:night_reader/features/reader/screen/reader_page.dart';

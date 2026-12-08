@@ -13,7 +13,7 @@ import 'package:night_reader/core/storage/book_illustration_storage.dart';
 import 'package:night_reader/core/storage/reader_chapter_content_store.dart';
 import 'package:night_reader_kernel/features/reader/chapter/reader_illustration.dart';
 import 'package:night_reader_kernel/features/reader/layout/reader_layout_spec.dart';
-import 'package:night_reader/features/reader/text_view/illustration/illustration_images.dart';
+import 'package:night_reader_kernel/features/reader/text_view/illustration/illustration_images.dart';
 import 'package:night_reader/features/reader/text_view/reader_text_view.dart';
 
 import '../../support/app_harness.dart';

@@ -5,7 +5,7 @@ import 'package:night_reader/core/fonts/app_font.dart';
 import 'package:night_reader/core/chinese/chinese_display.dart';
 import 'package:night_reader_kernel/features/reader/layout/reader_layout_constants.dart';
 import 'package:night_reader/features/reader/features/brightness/reader_brightness.dart';
-import 'package:night_reader/features/reader/features/menu/reader_tap_action.dart';
+import 'package:night_reader_kernel/features/reader/features/menu/reader_tap_action.dart';
 import 'package:night_reader/features/reader/features/settings/comic_paper_tint.dart';
 import 'package:night_reader/features/reader/features/settings/reader_highlight_style.dart';
 import 'package:night_reader/features/reader/features/settings/reader_info_item.dart';

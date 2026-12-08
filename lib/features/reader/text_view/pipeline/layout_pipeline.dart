@@ -12,10 +12,10 @@ import 'package:night_reader_kernel/features/reader/layout/reader_layout_spec.da
 import '../core/chapter_layout_plan.dart';
 import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
 import '../geometry/text_geometry.dart';
-import '../illustration/illustration_images.dart';
-import '../measure/document_index.dart';
-import '../measure/measurement_store.dart';
-import '../paragraph/paragraph_cache.dart';
+import 'package:night_reader_kernel/features/reader/text_view/illustration/illustration_images.dart';
+import 'package:night_reader_kernel/features/reader/text_view/measure/document_index.dart';
+import 'package:night_reader_kernel/features/reader/text_view/measure/measurement_store.dart';
+import 'package:night_reader_kernel/features/reader/text_view/paragraph/paragraph_cache.dart';
 import '../pump/budget_governor.dart';
 import '../pump/layout_pump.dart';
 import '../text/chapter_text_window.dart';

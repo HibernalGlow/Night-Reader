@@ -8,10 +8,10 @@ import 'package:night_reader/features/reader/session/reader_runtime.dart';
 import 'package:night_reader/features/reader/viewport/reader_viewport_controller.dart';
 
 import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
-import '../measure/document_index.dart';
+import 'package:night_reader_kernel/features/reader/text_view/measure/document_index.dart';
 import '../pipeline/layout_pipeline.dart';
 import 'admission_controller.dart';
-import 'reader_scroll_controller.dart';
+import 'package:night_reader_kernel/features/reader/text_view/view/reader_scroll_controller.dart';
 
 /// 捲動位置差這麼少就當作沒動：翻頁、捲動到不了，或已經在可捲範圍的盡頭。
 const double minimumViewportMovement = 0.01;

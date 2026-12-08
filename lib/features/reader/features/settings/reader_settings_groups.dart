@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:night_reader/shared/widgets/text/ui_text.dart';
 import 'package:night_reader/core/fonts/app_font.dart';
 import 'package:night_reader/features/reader/features/brightness/reader_brightness.dart';
-import 'package:night_reader/features/reader/features/menu/reader_tap_action.dart';
+import 'package:night_reader_kernel/features/reader/features/menu/reader_tap_action.dart';
 import 'package:night_reader/features/reader/features/settings/reader_info_item.dart';
 import 'package:night_reader/features/reader/features/settings/reader_orientation.dart';
 import 'package:night_reader/features/reader/features/settings/reader_page_turn_speed.dart';

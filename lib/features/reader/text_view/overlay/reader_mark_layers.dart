@@ -8,7 +8,7 @@ import 'package:night_reader/core/engine/reader/chinese_text_converter.dart';
 import 'package:night_reader/features/reader/chapter/reader_content.dart';
 import 'package:night_reader/features/reader/features/tts/reader_tts_highlight.dart';
 import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
-import 'package:night_reader/features/reader/text_view/measure/document_index.dart';
+import 'package:night_reader_kernel/features/reader/text_view/measure/document_index.dart';
 import 'package:night_reader/features/reader/text_view/pipeline/layout_pipeline.dart';
 import 'package:night_reader_kernel/features/reader/session/reader_location.dart';
 

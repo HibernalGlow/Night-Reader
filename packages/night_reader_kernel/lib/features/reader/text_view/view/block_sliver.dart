@@ -1,7 +1,7 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 
-import 'package:night_reader/features/reader/text_view/measure/document_index.dart';
+import 'package:night_reader_kernel/features/reader/text_view/measure/document_index.dart';
 
 /// [SliverVariedExtentList] 給閱讀器正文用的特化版。
 ///

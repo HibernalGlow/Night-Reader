@@ -1,7 +1,7 @@
 import 'package:night_reader/features/reader/text_view/view/admission_controller.dart';
 import 'package:night_reader/features/reader/text_view/measure/chapter_plan_disk_cache.dart';
 import 'package:night_reader/features/reader/text_view/measure/metrics_disk_cache.dart';
-import 'package:night_reader/features/reader/text_view/measure/document_index.dart';
+import 'package:night_reader_kernel/features/reader/text_view/measure/document_index.dart';
 import 'package:night_reader/features/reader/text_view/text/text_preprocessor.dart';
 
 import 'dart:async';
@@ -13,8 +13,8 @@ import 'dart:ui' as ui;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:night_reader/features/reader/text_view/pump/budget_governor.dart';
 import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
-import 'package:night_reader/features/reader/text_view/measure/measurement_store.dart';
-import 'package:night_reader/features/reader/text_view/paragraph/paragraph_cache.dart';
+import 'package:night_reader_kernel/features/reader/text_view/measure/measurement_store.dart';
+import 'package:night_reader_kernel/features/reader/text_view/paragraph/paragraph_cache.dart';
 import 'package:night_reader/features/reader/text_view/pump/layout_pump.dart';
 
 void main() {

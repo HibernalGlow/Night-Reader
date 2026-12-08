@@ -8,9 +8,9 @@ import 'package:night_reader_kernel/features/reader/layout/reader_layout_spec.da
 import 'package:night_reader_kernel/features/reader/session/reader_location.dart';
 
 import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
-import '../measure/document_index.dart';
+import 'package:night_reader_kernel/features/reader/text_view/measure/document_index.dart';
 import '../overlay/selection_service.dart';
-import '../paragraph/paragraph_cache.dart';
+import 'package:night_reader_kernel/features/reader/text_view/paragraph/paragraph_cache.dart';
 
 /// 段首縮排的字數；標題與接續上一個 block 的段落不縮排。
 int indentCharsFor(ChapterBlock block, ReaderLayoutSpec spec) {

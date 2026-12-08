@@ -17,14 +17,14 @@ import 'package:night_reader_kernel/features/reader/session/reader_location.dart
 import 'package:night_reader/features/reader/session/reader_operation_token.dart';
 import 'package:night_reader/features/reader/session/reader_runtime.dart';
 import 'package:night_reader/features/reader/session/reader_state.dart';
-import 'package:night_reader/features/reader/viewport/reader_pointer_tap_layer.dart';
+import 'package:night_reader_kernel/features/reader/viewport/reader_pointer_tap_layer.dart';
 import 'package:night_reader/features/reader/viewport/reader_viewport_controller.dart';
 
 import 'anchor/anchor_manager.dart';
 import 'core/progress_snapshot.dart';
 import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
-import 'measure/document_index.dart';
-import 'measure/measurement_store.dart';
+import 'package:night_reader_kernel/features/reader/text_view/measure/document_index.dart';
+import 'package:night_reader_kernel/features/reader/text_view/measure/measurement_store.dart';
 import 'overlay/bookmark_marks.dart';
 import 'overlay/highlight_marks.dart';
 import 'overlay/loading_veil.dart';
@@ -44,8 +44,8 @@ import '../use_cases/coordinators/reader_chapter_navigation_resolver.dart';
 import 'text/chapter_text_window.dart';
 import 'text/text_preprocessor.dart';
 import 'view/admission_controller.dart';
-import 'view/reader_scroll_controller.dart';
-import 'view/reader_scroll_view.dart';
+import 'package:night_reader_kernel/features/reader/text_view/view/reader_scroll_controller.dart';
+import 'package:night_reader_kernel/features/reader/text_view/view/reader_scroll_view.dart';
 import 'view/viewport_commands.dart';
 
 import 'package:night_reader/core/chinese/ui_language.dart';

@@ -5,8 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:night_reader/features/reader/features/illustration/reader_illustration_viewer.dart';
 
 import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
-import '../measure/document_index.dart';
-import '../paragraph/paragraph_cache.dart' show IllustrationPaint;
+import 'package:night_reader_kernel/features/reader/text_view/measure/document_index.dart';
+import 'package:night_reader_kernel/features/reader/text_view/paragraph/paragraph_cache.dart' show IllustrationPaint;
 import '../pipeline/layout_pipeline.dart';
 import '../text/word_segmenter.dart';
 import 'highlight_marks.dart';
