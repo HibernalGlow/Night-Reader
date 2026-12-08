@@ -4,8 +4,8 @@ import 'dart:ui';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:night_reader/features/reader/text_view/core/progress_snapshot.dart';
 import 'package:night_reader/features/reader/text_view/overlay/reader_skeleton_page.dart';
-import 'package:night_reader/features/reader/layout/reader_layout_spec.dart';
-import 'package:night_reader/features/reader/session/reader_location.dart';
+import 'package:night_reader_kernel/features/reader/layout/reader_layout_spec.dart';
+import 'package:night_reader_kernel/features/reader/session/reader_location.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

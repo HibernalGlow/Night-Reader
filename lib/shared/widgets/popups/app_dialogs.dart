@@ -4,7 +4,7 @@ import 'package:night_reader/core/chinese/ui_language.dart';
 import 'package:flutter/services.dart';
 
 import '../../theme/app_chrome.dart';
-import '../../theme/app_text_styles.dart';
+import 'package:night_reader_kernel/shared/theme/app_text_styles.dart';
 import '../../theme/app_tokens.dart';
 import '../../theme/context_ext.dart';
 import '../text/clause_text.dart';

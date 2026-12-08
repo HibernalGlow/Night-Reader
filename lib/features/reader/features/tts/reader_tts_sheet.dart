@@ -10,7 +10,7 @@ import 'package:night_reader/features/reader/features/settings/reader_settings_c
 import 'package:night_reader/core/playback/sleep_timer.dart';
 import 'package:night_reader/shared/theme/app_chrome.dart';
 import 'package:night_reader/shared/theme/app_style.dart';
-import 'package:night_reader/shared/theme/app_text_styles.dart';
+import 'package:night_reader_kernel/shared/theme/app_text_styles.dart';
 import 'package:night_reader/shared/theme/app_tokens.dart';
 import 'package:night_reader/shared/widgets/lists/grouped_list.dart';
 import 'package:night_reader/shared/widgets/skeleton/grouped_list_skeleton.dart';

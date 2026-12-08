@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:night_reader/core/chinese/ui_language.dart';
 
 import '../../theme/app_chrome.dart';
-import '../../theme/app_text_styles.dart';
+import 'package:night_reader_kernel/shared/theme/app_text_styles.dart';
 import '../../theme/app_tokens.dart';
 import '../glass/glass.dart';
 

@@ -50,7 +50,7 @@ import 'package:night_reader/shared/theme/app_style.dart';
 import 'package:night_reader/shared/widgets/skeleton/skeleton.dart';
 import 'package:night_reader/shared/theme/app_tokens.dart';
 import 'package:night_reader/shared/theme/theme_reveal_scope.dart';
-import 'package:night_reader/features/reader/session/reader_location.dart';
+import 'package:night_reader_kernel/features/reader/session/reader_location.dart';
 import 'package:night_reader/features/reader/session/reader_open_target.dart';
 import 'package:night_reader/features/reader/session/reader_progress_sync.dart';
 import 'package:night_reader/features/reader/session/reader_runtime.dart';

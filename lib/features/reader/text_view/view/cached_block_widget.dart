@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter/rendering.dart' show PipelineOwner;
 
-import 'package:night_reader/features/reader/text_view/core/text_view_types.dart';
+import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
 import 'package:night_reader/features/reader/text_view/illustration/illustration_images.dart';
 import 'package:night_reader/features/reader/text_view/measure/measurement_store.dart';
 import 'package:night_reader/features/reader/text_view/paragraph/paragraph_cache.dart';

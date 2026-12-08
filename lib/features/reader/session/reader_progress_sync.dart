@@ -12,7 +12,7 @@ import 'package:night_reader/core/sync/progress_sync.dart';
 import 'package:night_reader/core/sync/reading_upload_pacer.dart';
 import 'package:night_reader/core/sync/sync_service.dart';
 
-import 'reader_location.dart';
+import 'package:night_reader_kernel/features/reader/session/reader_location.dart';
 import 'reader_open_target.dart';
 import 'reader_operation_token.dart';
 import 'reader_runtime.dart';

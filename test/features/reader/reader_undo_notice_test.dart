@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:night_reader/core/database/dao/bookmark_dao.dart';
 import 'package:night_reader/core/di/injection.dart';
-import 'package:night_reader/features/reader/session/reader_location.dart';
+import 'package:night_reader_kernel/features/reader/session/reader_location.dart';
 import 'package:night_reader/features/reader/text_view/reader_text_view.dart';
 
 import '../../support/app_harness.dart';

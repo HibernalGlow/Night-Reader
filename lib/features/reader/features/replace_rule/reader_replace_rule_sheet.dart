@@ -16,7 +16,7 @@ import 'package:night_reader/features/reader/features/replace_rule/reader_replac
 import 'package:night_reader/features/replace_rule/replace_rule_preview.dart';
 import 'package:night_reader/shared/theme/app_chrome.dart';
 import 'package:night_reader/shared/theme/app_tokens.dart';
-import 'package:night_reader/shared/theme/app_text_styles.dart';
+import 'package:night_reader_kernel/shared/theme/app_text_styles.dart';
 import 'package:night_reader/shared/widgets/popups/app_bottom_sheet.dart';
 import 'package:night_reader/shared/widgets/lists/grouped_list.dart';
 import 'package:night_reader/shared/widgets/skeleton/grouped_list_skeleton.dart';

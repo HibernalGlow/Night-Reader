@@ -6,7 +6,7 @@ import 'package:night_reader/features/reader/features/menu/reader_top_menu.dart'
 import 'package:night_reader/features/reader/text_view/reader_text_view.dart';
 import 'package:night_reader/features/reader/text_view/overlay/loading_veil.dart';
 import 'package:night_reader/features/reader/screen/reader_page.dart';
-import 'package:night_reader/features/reader/session/reader_location.dart';
+import 'package:night_reader_kernel/features/reader/session/reader_location.dart';
 
 import '../../support/app_harness.dart';
 import '../../support/glass_motion.dart';

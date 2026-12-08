@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:night_reader/features/reader/text_view/core/text_view_types.dart';
-import 'package:night_reader/features/reader/layout/reader_typography.dart';
-import 'package:night_reader/shared/theme/app_text_styles.dart';
+import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
+import 'package:night_reader_kernel/features/reader/layout/reader_typography.dart';
+import 'package:night_reader_kernel/shared/theme/app_text_styles.dart';
 
 final class ShapedGrapheme {
   const ShapedGrapheme({

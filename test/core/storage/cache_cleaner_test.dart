@@ -11,7 +11,7 @@ import 'package:night_reader/core/models/book/book_chapter.dart';
 import 'package:night_reader/core/storage/app_cache.dart';
 import 'package:night_reader/core/storage/app_storage_paths.dart';
 import 'package:night_reader/core/storage/cache_cleaner.dart';
-import 'package:night_reader/features/reader/text_view/core/text_view_types.dart';
+import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
 import 'package:night_reader/features/reader/text_view/measure/chapter_plan_disk_cache.dart';
 import 'package:night_reader/features/reader/text_view/measure/metrics_disk_cache.dart';
 import 'package:path/path.dart' as p;

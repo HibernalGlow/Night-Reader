@@ -4,7 +4,7 @@ import 'package:night_reader/shared/navigation/app_page_transition.dart';
 
 import 'app_chrome.dart';
 import 'app_style.dart';
-import 'app_text_styles.dart';
+import 'package:night_reader_kernel/shared/theme/app_text_styles.dart';
 import 'app_tokens.dart';
 
 /// [style] 是這個深淺用的介面風格；[textStyle] 是正文（紙與字）另選的風格，

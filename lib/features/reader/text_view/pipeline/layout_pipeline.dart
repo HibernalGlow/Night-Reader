@@ -7,10 +7,10 @@ import 'package:flutter/foundation.dart'
 import 'package:flutter/widgets.dart';
 
 import 'package:night_reader/features/reader/chapter/reader_chapter_repository.dart';
-import 'package:night_reader/features/reader/layout/reader_layout_spec.dart';
+import 'package:night_reader_kernel/features/reader/layout/reader_layout_spec.dart';
 
 import '../core/chapter_layout_plan.dart';
-import '../core/text_view_types.dart';
+import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
 import '../geometry/text_geometry.dart';
 import '../illustration/illustration_images.dart';
 import '../measure/document_index.dart';

@@ -26,7 +26,7 @@ import 'package:night_reader/core/local_book/local_book_service.dart';
 import 'package:night_reader/core/storage/reader_chapter_content_storage.dart';
 import 'package:night_reader/core/storage/reader_chapter_content_store.dart';
 
-import 'package:night_reader/features/reader/session/reader_location.dart';
+import 'package:night_reader_kernel/features/reader/session/reader_location.dart';
 import 'package:night_reader/features/reader/text_view/progress/reader_chapter_shares.dart';
 
 import 'reader_content.dart';

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/chinese/ui_language.dart';
 import '../../theme/app_chrome.dart';
-import '../../theme/app_text_styles.dart';
+import 'package:night_reader_kernel/shared/theme/app_text_styles.dart';
 import '../../theme/app_tokens.dart';
 import '../skeleton/grouped_list_skeleton.dart';
 import '../skeleton/skeleton.dart';

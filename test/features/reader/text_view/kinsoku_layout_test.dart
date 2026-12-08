@@ -3,10 +3,10 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:night_reader/features/reader/text_view/core/text_view_types.dart';
-import 'package:night_reader/features/reader/text_view/layout/reader_paragraph_layout.dart';
-import 'package:night_reader/features/reader/text_view/layout/visual_line_layout_engine.dart';
-import 'package:night_reader/shared/theme/app_text_styles.dart';
+import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
+import 'package:night_reader_kernel/features/reader/text_view/layout/reader_paragraph_layout.dart';
+import 'package:night_reader_kernel/features/reader/text_view/layout/visual_line_layout_engine.dart';
+import 'package:night_reader_kernel/shared/theme/app_text_styles.dart';
 
 /// 換行做避頭尾，被拉字的行把空隙攤進字距，每個字距最多 1/4 格（ADR 0026）。
 ///

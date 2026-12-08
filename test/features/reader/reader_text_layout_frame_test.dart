@@ -1,10 +1,10 @@
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:night_reader/features/reader/text_view/core/text_view_types.dart';
-import 'package:night_reader/features/reader/text_view/layout/visual_line_layout_engine.dart';
-import 'package:night_reader/features/reader/text_view/layout/reader_paragraph_layout.dart';
-import 'package:night_reader/features/reader/layout/reader_layout_spec.dart';
+import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
+import 'package:night_reader_kernel/features/reader/text_view/layout/visual_line_layout_engine.dart';
+import 'package:night_reader_kernel/features/reader/text_view/layout/reader_paragraph_layout.dart';
+import 'package:night_reader_kernel/features/reader/layout/reader_layout_spec.dart';
 
 void main() {
   // 18 號字的字格約 18 寬，這個內容寬湊整數個字格後還剩大半格。

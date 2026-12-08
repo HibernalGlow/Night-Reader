@@ -21,7 +21,7 @@ import 'package:night_reader/features/reader/features/replace_rule/reader_ai_rep
 import 'package:night_reader/features/reader/features/replace_rule/selection_source_text.dart';
 import 'package:night_reader/features/reader/text_view/overlay/selection_service.dart';
 import 'package:night_reader/features/reader/chapter/reader_content.dart';
-import 'package:night_reader/features/reader/session/reader_location.dart';
+import 'package:night_reader_kernel/features/reader/session/reader_location.dart';
 import 'package:night_reader/features/reader/use_cases/coordinators/reader_chapter_navigation_resolver.dart';
 import 'package:night_reader/features/reader/screen/reader_controller_host.dart';
 import 'package:night_reader/features/reader/features/menu/reader_menu_sheet.dart';

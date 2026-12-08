@@ -3,7 +3,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:night_reader/features/reader/chapter/reader_illustration.dart';
+import 'package:night_reader_kernel/features/reader/chapter/reader_illustration.dart';
 
 /// 一張插圖在它那一塊裡的位置（docs/design/reader.md「插圖」）：照原尺寸
 /// （圖檔像素 ÷ 像素密度），不放大；比正文欄寬就等比縮到欄寬，比正文區

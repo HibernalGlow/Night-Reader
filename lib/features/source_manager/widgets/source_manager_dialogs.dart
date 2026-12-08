@@ -7,7 +7,7 @@ import 'package:night_reader/core/models/source/explore_kind.dart';
 import 'package:night_reader/core/source/book_source_service.dart';
 import 'package:night_reader/core/source_check/check_source_service.dart';
 import 'package:night_reader/shared/theme/app_chrome.dart';
-import 'package:night_reader/shared/theme/app_text_styles.dart';
+import 'package:night_reader_kernel/shared/theme/app_text_styles.dart';
 import 'package:night_reader/shared/theme/app_tokens.dart';
 import 'package:night_reader/shared/widgets/popups/app_dialogs.dart';
 import 'package:night_reader/shared/widgets/popups/app_bottom_sheet.dart';

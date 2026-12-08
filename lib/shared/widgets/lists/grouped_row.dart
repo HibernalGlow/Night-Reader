@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import '../../navigation/transition_origin.dart';
 import '../../theme/app_chrome.dart';
 import '../../theme/app_haptics.dart';
-import '../../theme/app_text_styles.dart';
+import 'package:night_reader_kernel/shared/theme/app_text_styles.dart';
 import '../../theme/app_tokens.dart';
 import '../skeleton/grouped_list_skeleton.dart';
 import '../text/drag_overflow_text.dart';

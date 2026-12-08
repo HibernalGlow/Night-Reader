@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:night_reader/shared/widgets/text/ui_text.dart';
 
 import '../../theme/app_chrome.dart';
-import '../../theme/app_text_styles.dart';
+import 'package:night_reader_kernel/shared/theme/app_text_styles.dart';
 import '../../theme/app_tokens.dart';
 import '../popups/app_bottom_sheet.dart';
 import '../glass/glass.dart';

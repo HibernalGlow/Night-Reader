@@ -10,7 +10,7 @@ import 'package:night_reader/core/models/replace_rule.dart';
 import 'package:night_reader/core/storage/book_illustration_storage.dart';
 import 'package:night_reader/features/reader/chapter/reader_content.dart';
 import 'package:night_reader/features/reader/chapter/reader_content_transformer.dart';
-import 'package:night_reader/features/reader/text_view/core/text_view_types.dart';
+import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
 import 'package:night_reader/features/reader/text_view/illustration/illustration_images.dart';
 import 'package:night_reader/features/reader/text_view/text/text_preprocessor.dart';
 

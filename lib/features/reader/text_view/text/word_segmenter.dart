@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 
-import 'package:night_reader/features/reader/text_view/core/text_view_types.dart';
+import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
 
 /// 長按選詞用的斷詞。Flutter 引擎內建的 ICU 資料不含中文詞典，
 /// `Paragraph.getWordBoundary` 對漢字只會逐字切；Android 系統的 ICU 帶有

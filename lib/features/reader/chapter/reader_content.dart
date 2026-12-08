@@ -4,11 +4,11 @@ import 'package:crypto/crypto.dart';
 
 import '../../../core/engine/reader/chinese_text_converter.dart';
 import '../../../core/utils/illustration_markers.dart';
-import '../session/reader_location.dart';
-import 'reader_illustration.dart';
+import 'package:night_reader_kernel/features/reader/session/reader_location.dart';
+import 'package:night_reader_kernel/features/reader/chapter/reader_illustration.dart';
 import 'semantic_paragraph_formatter.dart';
 
-export 'reader_illustration.dart';
+export 'package:night_reader_kernel/features/reader/chapter/reader_illustration.dart';
 
 /// 一張插圖對到的圖檔與大小（[ReaderContent.fromRaw]）。
 typedef ReaderIllustrationSlot = ({

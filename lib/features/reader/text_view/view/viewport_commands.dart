@@ -3,11 +3,11 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
-import 'package:night_reader/features/reader/session/reader_location.dart';
+import 'package:night_reader_kernel/features/reader/session/reader_location.dart';
 import 'package:night_reader/features/reader/session/reader_runtime.dart';
 import 'package:night_reader/features/reader/viewport/reader_viewport_controller.dart';
 
-import '../core/text_view_types.dart';
+import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
 import '../measure/document_index.dart';
 import '../pipeline/layout_pipeline.dart';
 import 'admission_controller.dart';

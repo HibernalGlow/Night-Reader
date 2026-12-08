@@ -1,6 +1,6 @@
-import 'package:night_reader/features/reader/chapter/reader_illustration.dart';
+import 'package:night_reader_kernel/features/reader/chapter/reader_illustration.dart';
 
-import 'text_view_types.dart';
+import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
 
 /// Text-free segmentation owned by the active document, not the raw cache.
 /// Reloading evicted text must reuse these exact boundaries: a newer cost-model

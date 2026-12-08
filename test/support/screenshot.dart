@@ -26,9 +26,9 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:night_reader/features/reader/layout/reader_typography.dart';
+import 'package:night_reader_kernel/features/reader/layout/reader_typography.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
-import 'package:night_reader/shared/theme/app_text_styles.dart';
+import 'package:night_reader_kernel/shared/theme/app_text_styles.dart';
 
 /// 截圖輸出的資料夾。
 final Directory screenshotDir = Directory(

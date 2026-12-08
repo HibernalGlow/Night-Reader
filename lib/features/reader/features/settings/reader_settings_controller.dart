@@ -13,11 +13,11 @@ import 'package:night_reader/features/reader/features/settings/reader_highlight_
 import 'package:night_reader/features/reader/features/settings/reader_info_item.dart';
 import 'package:night_reader/features/reader/features/settings/reader_orientation.dart';
 import 'package:night_reader/features/reader/features/settings/reader_page_turn_speed.dart';
-import 'package:night_reader/features/reader/text_view/layout/reader_paragraph_layout.dart';
-import 'package:night_reader/features/reader/layout/reader_layout_spec.dart';
+import 'package:night_reader_kernel/features/reader/text_view/layout/reader_paragraph_layout.dart';
+import 'package:night_reader_kernel/features/reader/layout/reader_layout_spec.dart';
 import 'package:night_reader/features/reader/layout/reader_style_preferences.dart';
 import 'package:night_reader/features/reader/features/settings/reader_prefs_repository.dart';
-import 'package:night_reader/features/reader/layout/reader_layout_constants.dart';
+import 'package:night_reader_kernel/features/reader/layout/reader_layout_constants.dart';
 import 'package:night_reader/shared/theme/app_tokens.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

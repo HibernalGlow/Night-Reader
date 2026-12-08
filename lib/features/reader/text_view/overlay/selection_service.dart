@@ -3,8 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:night_reader/features/reader/features/tts/reader_tts_segmenter.dart';
 
-import 'package:night_reader/features/reader/text_view/core/text_view_types.dart';
-import 'package:night_reader/features/reader/session/reader_location.dart';
+import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
+import 'package:night_reader_kernel/features/reader/session/reader_location.dart';
 
 enum SelectionEdge { start, end }
 

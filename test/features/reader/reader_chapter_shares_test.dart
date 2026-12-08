@@ -6,7 +6,7 @@ import 'package:night_reader/features/reader/text_view/core/progress_snapshot.da
 import 'package:night_reader/features/reader/text_view/progress/reader_chapter_shares.dart';
 import 'package:night_reader/features/reader/screen/reader_page_shell.dart';
 import 'package:night_reader/features/reader/text_view/progress/progress_calculator.dart';
-import 'package:night_reader/features/reader/session/reader_location.dart';
+import 'package:night_reader_kernel/features/reader/session/reader_location.dart';
 
 /// 全書進度照各章實際長度算，不照章數平均。
 void main() {

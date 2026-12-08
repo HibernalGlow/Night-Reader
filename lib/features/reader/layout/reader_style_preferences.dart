@@ -1,5 +1,5 @@
-import 'reader_layout_constants.dart';
-import 'reader_typography.dart';
+import 'package:night_reader_kernel/features/reader/layout/reader_layout_constants.dart';
+import 'package:night_reader_kernel/features/reader/layout/reader_typography.dart';
 
 /// 使用者在閱讀設定選的排版樣式，照選的值原樣帶著（含「左右對齊」開關）。
 /// 排版前照畫面寬度與量到的字格換算成 `ReaderLayoutStyle`：左右對齊在那時

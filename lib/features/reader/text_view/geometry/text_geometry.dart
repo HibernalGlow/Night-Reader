@@ -4,10 +4,10 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/painting.dart';
 
-import 'package:night_reader/features/reader/layout/reader_layout_spec.dart';
-import 'package:night_reader/features/reader/session/reader_location.dart';
+import 'package:night_reader_kernel/features/reader/layout/reader_layout_spec.dart';
+import 'package:night_reader_kernel/features/reader/session/reader_location.dart';
 
-import '../core/text_view_types.dart';
+import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
 import '../measure/document_index.dart';
 import '../overlay/selection_service.dart';
 import '../paragraph/paragraph_cache.dart';

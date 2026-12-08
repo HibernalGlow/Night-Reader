@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:night_reader/features/reader/text_view/core/text_view_types.dart';
+import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
 
 /// 朗讀高亮：目前朗讀的句段鋪底。
 ///

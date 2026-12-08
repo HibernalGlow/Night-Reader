@@ -1,0 +1,11 @@
+name: night_reader_kernel
+description: Night Reader 排版内核（量测/折行/样式），仅依赖 flutter 与 characters。GPLv3。
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  characters: ^1.4.1

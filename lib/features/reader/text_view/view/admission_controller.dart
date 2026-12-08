@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
-import 'package:night_reader/features/reader/text_view/core/text_view_types.dart';
+import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
 import 'package:night_reader/features/reader/text_view/measure/document_index.dart';
 
 final class AdmissionController extends ChangeNotifier {

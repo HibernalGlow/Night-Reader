@@ -2,7 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:night_reader/shared/theme/app_text_styles.dart';
+import 'package:night_reader_kernel/shared/theme/app_text_styles.dart';
 
 /// 內建標點字型 NightReaderPunct 的契約：字形置於臺灣排版的位置，
 /// 且與系統 Noto Sans CJK 混排時不改變字寬與行高。

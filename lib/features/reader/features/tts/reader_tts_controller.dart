@@ -17,7 +17,7 @@ import 'package:night_reader/features/reader/features/tts/reader_tts_sheet.dart'
 import 'package:night_reader/features/reader/features/tts/reader_tts_segmenter.dart';
 import 'package:night_reader/features/reader/features/tts/reader_tts_speech_text.dart';
 import 'package:night_reader/core/playback/sleep_timer.dart';
-import 'package:night_reader/features/reader/session/reader_location.dart';
+import 'package:night_reader_kernel/features/reader/session/reader_location.dart';
 import 'package:night_reader/features/reader/session/reader_runtime.dart';
 import 'package:night_reader/features/reader/use_cases/coordinators/reader_chapter_navigation_resolver.dart';
 import 'package:shared_preferences/shared_preferences.dart';

@@ -1,8 +1,8 @@
 import 'dart:ui' show Size;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:night_reader/features/reader/text_view/core/text_view_types.dart';
-import 'package:night_reader/features/reader/layout/reader_layout_spec.dart';
+import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
+import 'package:night_reader_kernel/features/reader/layout/reader_layout_spec.dart';
 
 void main() {
   group('Reader layout ownership', () {

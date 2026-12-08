@@ -1,6 +1,6 @@
-import 'package:night_reader/features/reader/layout/reader_layout_spec.dart';
+import 'package:night_reader_kernel/features/reader/layout/reader_layout_spec.dart';
 
-import 'reader_location.dart';
+import 'package:night_reader_kernel/features/reader/session/reader_location.dart';
 
 enum ReaderLifecycle { cold, ready, unavailable }
 

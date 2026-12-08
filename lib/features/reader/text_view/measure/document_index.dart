@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart' show ChangeNotifier, Listenable;
 
-import 'package:night_reader/features/reader/text_view/core/text_view_types.dart';
+import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
 
 final class DocumentOffsetHit {
   const DocumentOffsetHit({

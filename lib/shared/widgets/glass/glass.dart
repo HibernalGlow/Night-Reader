@@ -13,7 +13,7 @@ import '../../navigation/app_page_transition.dart';
 import '../../navigation/transition_settled.dart';
 import '../../theme/app_chrome.dart';
 import '../../theme/app_layers.dart';
-import '../../theme/app_text_styles.dart';
+import 'package:night_reader_kernel/shared/theme/app_text_styles.dart';
 import '../../theme/app_tokens.dart';
 import '../../theme/context_ext.dart';
 import '../skeleton/launch_entrance.dart';

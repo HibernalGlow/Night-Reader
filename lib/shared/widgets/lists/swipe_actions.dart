@@ -10,7 +10,7 @@ import 'package:night_reader/shared/widgets/text/ui_text.dart';
 import 'package:flutter/semantics.dart';
 
 import '../../theme/app_haptics.dart';
-import '../../theme/app_text_styles.dart';
+import 'package:night_reader_kernel/shared/theme/app_text_styles.dart';
 import '../../theme/app_tokens.dart';
 
 import 'package:night_reader/shared/widgets/text/drag_overflow_text.dart';

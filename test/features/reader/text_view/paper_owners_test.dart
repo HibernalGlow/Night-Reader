@@ -2,7 +2,7 @@
 // 最後的穩定位置；都沒有、也沒有操作時紙才沒人用。
 import 'package:flutter_test/flutter_test.dart';
 import 'package:night_reader/features/reader/text_view/overlay/paper_owners.dart';
-import 'package:night_reader/features/reader/session/reader_location.dart';
+import 'package:night_reader_kernel/features/reader/session/reader_location.dart';
 import 'package:night_reader/features/reader/session/reader_operation_token.dart';
 
 ReaderOperationToken _jump(int id) => ReaderOperationToken(

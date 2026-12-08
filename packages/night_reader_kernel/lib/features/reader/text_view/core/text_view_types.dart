@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'dart:ui' as ui;
 
-import 'package:night_reader/features/reader/chapter/reader_illustration.dart';
-import 'package:night_reader/features/reader/layout/reader_layout_spec.dart';
-import 'package:night_reader/features/reader/layout/reader_typography.dart';
-import 'package:night_reader/features/reader/session/reader_location.dart';
+import 'package:night_reader_kernel/features/reader/chapter/reader_illustration.dart';
+import 'package:night_reader_kernel/features/reader/layout/reader_layout_spec.dart';
+import 'package:night_reader_kernel/features/reader/layout/reader_typography.dart';
+import 'package:night_reader_kernel/features/reader/session/reader_location.dart';
 
 typedef ChapterId = int;
 

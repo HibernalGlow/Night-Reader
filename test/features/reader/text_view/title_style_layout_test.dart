@@ -1,11 +1,11 @@
 import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:night_reader/features/reader/text_view/core/text_view_types.dart';
-import 'package:night_reader/features/reader/text_view/layout/reader_paragraph_layout.dart';
-import 'package:night_reader/features/reader/text_view/layout/visual_line_layout_engine.dart';
+import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
+import 'package:night_reader_kernel/features/reader/text_view/layout/reader_paragraph_layout.dart';
+import 'package:night_reader_kernel/features/reader/text_view/layout/visual_line_layout_engine.dart';
 import 'package:night_reader/features/reader/text_view/overlay/page_lines.dart';
-import 'package:night_reader/features/reader/layout/reader_layout_spec.dart';
+import 'package:night_reader_kernel/features/reader/layout/reader_layout_spec.dart';
 
 /// 章節標題的粗細與對齊：只有標題吃這兩個設定，置中只移動畫出來的行，
 /// 不改折行。

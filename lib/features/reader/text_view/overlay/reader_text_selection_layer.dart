@@ -11,8 +11,8 @@ import 'package:flutter/services.dart';
 import 'package:night_reader/core/diagnostics/app_log_service.dart';
 import 'package:night_reader/core/models/reading/excerpt_text.dart';
 import 'package:night_reader/features/about/external_url_launcher.dart';
-import 'package:night_reader/features/reader/session/reader_location.dart';
-import 'package:night_reader/features/reader/text_view/core/text_view_types.dart';
+import 'package:night_reader_kernel/features/reader/session/reader_location.dart';
+import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
 import 'package:night_reader/features/reader/text_view/overlay/selection_service.dart';
 import 'package:share_plus/share_plus.dart';
 

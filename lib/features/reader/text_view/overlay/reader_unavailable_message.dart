@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:night_reader/shared/widgets/text/ui_text.dart';
 
-import 'package:night_reader/shared/theme/app_text_styles.dart';
+import 'package:night_reader_kernel/shared/theme/app_text_styles.dart';
 
 /// 正文取不到、閱讀器沒有東西可畫時，紙中間的提示。
 final class ReaderUnavailableMessage extends StatelessWidget {

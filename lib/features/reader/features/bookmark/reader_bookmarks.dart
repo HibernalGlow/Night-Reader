@@ -8,7 +8,7 @@ import 'package:night_reader/core/models/book/chapter_alignment.dart';
 import 'package:night_reader/core/models/reading/bookmark.dart';
 import 'package:night_reader/core/models/book/book_chapter.dart';
 import 'package:night_reader/features/reader/text_view/overlay/bookmark_marks.dart';
-import 'package:night_reader/features/reader/session/reader_location.dart';
+import 'package:night_reader_kernel/features/reader/session/reader_location.dart';
 
 /// 閱讀器裡這本書的書籤：照書名加作者讀出來，資料表一變（新增、刪除、
 /// 另一台同步過來）就跟著更新，正文旁的記號與目錄的書籤分頁都看它。

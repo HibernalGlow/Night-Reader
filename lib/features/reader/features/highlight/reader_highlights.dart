@@ -9,7 +9,7 @@ import 'package:night_reader/core/models/book/chapter_alignment.dart';
 import 'package:night_reader/core/models/reading/highlight.dart';
 import 'package:night_reader/features/reader/features/bookmark/reader_bookmarks.dart';
 import 'package:night_reader/features/reader/text_view/overlay/highlight_marks.dart';
-import 'package:night_reader/features/reader/session/reader_location.dart';
+import 'package:night_reader_kernel/features/reader/session/reader_location.dart';
 
 /// 閱讀器裡這本書的標註：照書名加作者讀出來，資料表一變就跟著更新，
 /// 正文上的底色、底線與目錄的標註分頁都看它（同 [ReaderBookmarks]）。

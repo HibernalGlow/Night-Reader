@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 
-import 'package:night_reader/features/reader/text_view/core/text_view_types.dart';
-import 'package:night_reader/features/reader/session/reader_location.dart';
+import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
+import 'package:night_reader_kernel/features/reader/session/reader_location.dart';
 
 /// 正文裡一個書籤的位置：[location] 的章節序號已經對到這台的目錄，章內
 /// 第幾個字還要照那一章目前的正文解析（正文變了照錨點找回同一句）。

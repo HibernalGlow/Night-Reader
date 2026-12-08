@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/widgets.dart' show Size;
-import 'package:night_reader/features/reader/text_view/core/text_view_types.dart';
-import 'package:night_reader/features/reader/layout/reader_layout_spec.dart';
+import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
+import 'package:night_reader_kernel/features/reader/layout/reader_layout_spec.dart';
 
 /// 章節交界的留白契約：章末 block 留下使用者設定的章節間距（行），
 /// 與段距分開計算、不疊加。

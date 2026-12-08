@@ -8,7 +8,7 @@ import 'package:crypto/crypto.dart';
 
 import 'package:night_reader/core/storage/reader_layout_cache.dart';
 
-import 'package:night_reader/features/reader/text_view/core/text_view_types.dart';
+import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
 
 final class MetricsDiskCache {
   MetricsDiskCache({required this.baseDirectory});

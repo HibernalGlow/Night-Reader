@@ -2,7 +2,7 @@ import 'dart:io' as io;
 
 import 'package:night_reader/core/storage/reader_layout_cache.dart';
 
-import '../core/text_view_types.dart';
+import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
 import '../measure/chapter_plan_disk_cache.dart';
 import '../measure/metrics_disk_cache.dart';
 

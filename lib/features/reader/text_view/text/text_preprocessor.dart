@@ -2,8 +2,8 @@ import 'dart:isolate';
 
 import 'package:characters/characters.dart';
 
-import 'package:night_reader/features/reader/chapter/reader_illustration.dart';
-import 'package:night_reader/features/reader/text_view/core/text_view_types.dart';
+import 'package:night_reader_kernel/features/reader/chapter/reader_illustration.dart';
+import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
 
 final class TextPreprocessor {
   const TextPreprocessor({this.useIsolate = true});

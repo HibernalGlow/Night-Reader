@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:night_reader/features/reader/layout/reader_layout_constants.dart';
+import 'package:night_reader_kernel/features/reader/layout/reader_layout_constants.dart';
 import 'package:night_reader/features/reader/screen/reader_page_shell.dart';
 
 /// 閱讀頁框架幾何的契約。

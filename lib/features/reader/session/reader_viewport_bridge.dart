@@ -1,4 +1,4 @@
-import 'reader_location.dart';
+import 'package:night_reader_kernel/features/reader/session/reader_location.dart';
 import 'reader_runtime.dart';
 
 class ReaderViewportBridge {

@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:night_reader/core/models/book/book.dart';
 
-import 'reader_location.dart';
+import 'package:night_reader_kernel/features/reader/session/reader_location.dart';
 
 enum ReaderOpenIntent { resume, chapterStart }
 

@@ -7,8 +7,8 @@ import 'dart:convert';
 import 'dart:ui' show Size;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:night_reader/features/reader/layout/reader_layout_spec.dart';
-import 'package:night_reader/features/reader/session/reader_location.dart';
+import 'package:night_reader_kernel/features/reader/layout/reader_layout_spec.dart';
+import 'package:night_reader_kernel/features/reader/session/reader_location.dart';
 import 'package:night_reader/features/reader/session/reader_operation_token.dart';
 import 'package:night_reader/features/reader/session/reader_state.dart';
 import 'package:night_reader/features/reader/session/reader_state_machine.dart';

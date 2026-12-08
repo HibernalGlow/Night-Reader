@@ -3,9 +3,9 @@ import 'dart:ui';
 
 import 'package:night_reader/core/diagnostics/app_log_service.dart';
 import 'package:night_reader/features/reader/text_view/core/progress_snapshot.dart';
-import 'package:night_reader/features/reader/layout/reader_layout_spec.dart';
-import 'package:night_reader/features/reader/layout/reader_typography.dart';
-import 'package:night_reader/features/reader/session/reader_location.dart';
+import 'package:night_reader_kernel/features/reader/layout/reader_layout_spec.dart';
+import 'package:night_reader_kernel/features/reader/layout/reader_typography.dart';
+import 'package:night_reader_kernel/features/reader/session/reader_location.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// 上次離開閱讀器時畫面上的那一頁：每一行字在正文區的位置，和當時的閱讀

@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:night_reader/core/constant/prefer_key.dart';
 import 'package:night_reader/core/fonts/app_font.dart';
 import 'package:night_reader/core/chinese/chinese_display.dart';
-import 'package:night_reader/features/reader/layout/reader_layout_constants.dart';
+import 'package:night_reader_kernel/features/reader/layout/reader_layout_constants.dart';
 import 'package:night_reader/features/reader/features/brightness/reader_brightness.dart';
 import 'package:night_reader/features/reader/features/menu/reader_tap_action.dart';
 import 'package:night_reader/features/reader/features/settings/comic_paper_tint.dart';
@@ -11,7 +11,7 @@ import 'package:night_reader/features/reader/features/settings/reader_highlight_
 import 'package:night_reader/features/reader/features/settings/reader_info_item.dart';
 import 'package:night_reader/features/reader/features/settings/reader_orientation.dart';
 import 'package:night_reader/features/reader/features/settings/reader_page_turn_speed.dart';
-import 'package:night_reader/features/reader/layout/reader_typography.dart';
+import 'package:night_reader_kernel/features/reader/layout/reader_typography.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// 一個閱讀設定的存檔描述：存檔名稱、預設值，以及讀出與寫入的方式。

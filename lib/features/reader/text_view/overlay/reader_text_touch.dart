@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'package:night_reader/features/reader/features/illustration/reader_illustration_viewer.dart';
 
-import '../core/text_view_types.dart';
+import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
 import '../measure/document_index.dart';
 import '../paragraph/paragraph_cache.dart' show IllustrationPaint;
 import '../pipeline/layout_pipeline.dart';

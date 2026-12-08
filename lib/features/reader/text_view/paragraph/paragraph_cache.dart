@@ -1,7 +1,7 @@
 import 'dart:collection';
 import 'dart:ui' as ui;
 
-import '../core/text_view_types.dart';
+import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
 import '../illustration/illustration_images.dart';
 
 /// 插圖塊要畫的那張圖（ADR 0050）：圖檔與它在塊裡的位置。

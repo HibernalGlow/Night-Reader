@@ -9,10 +9,10 @@ import 'package:night_reader/core/diagnostics/app_log_service.dart';
 import 'package:night_reader/features/reader/chapter/reader_chapter_repository.dart';
 import 'package:night_reader/features/reader/chapter/reader_content.dart';
 import 'package:night_reader/features/reader/text_view/progress/reader_chapter_shares.dart';
-import 'package:night_reader/features/reader/layout/reader_layout_spec.dart';
+import 'package:night_reader_kernel/features/reader/layout/reader_layout_spec.dart';
 import 'package:night_reader/features/reader/use_cases/coordinators/reader_chapter_navigation_resolver.dart';
 
-import 'reader_location.dart';
+import 'package:night_reader_kernel/features/reader/session/reader_location.dart';
 import 'reader_operation_token.dart';
 import 'reader_progress_controller.dart';
 import 'reader_state.dart';
