@@ -14,7 +14,8 @@ class AppTextStyles {
   /// 字族，介面是介面字型或平台預設字族，見 `buildAppTheme`）與平台回退，
   /// 與未指定字型時相同。上下度量和 Noto Sans CJK 相同，混排時行高與基線
   /// 不變。
-  static const String punctuationFontFamily = 'NightReaderPunct';
+  static const String punctuationFontFamily =
+      'packages/night_reader_kernel/NightReaderPunct';
 
   static const TextStyle display = TextStyle(
     fontSize: 88,

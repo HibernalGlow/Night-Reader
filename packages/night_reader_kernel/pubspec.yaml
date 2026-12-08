@@ -9,3 +9,11 @@ dependencies:
   flutter:
     sdk: flutter
   characters: ^1.4.1
+
+flutter:
+  fonts:
+    - family: NightReaderPunct
+      fonts:
+        - asset: assets/fonts/NightReaderPunct-Regular.ttf
+        - asset: assets/fonts/NightReaderPunct-Bold.ttf
+          weight: 700

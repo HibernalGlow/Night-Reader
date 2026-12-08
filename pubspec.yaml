@@ -176,9 +176,3 @@ flutter:
     - assets/opencc/
     - assets/fonts/OFL.txt
 
-  fonts:
-    - family: NightReaderPunct
-      fonts:
-        - asset: assets/fonts/NightReaderPunct-Regular.ttf
-        - asset: assets/fonts/NightReaderPunct-Bold.ttf
-          weight: 700
