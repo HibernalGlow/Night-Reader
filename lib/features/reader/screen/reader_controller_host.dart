@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:drift/native.dart';
+import 'package:night_reader/core/database/dao/bookmark_dao.dart';
+import 'package:night_reader/core/database/dao/highlight_dao.dart';
 import 'package:flutter/material.dart';
 import 'package:night_reader/core/database/app_database.dart';
 import 'package:night_reader/core/database/dao/book_dao.dart';
@@ -57,6 +59,10 @@ class ReaderControllerHost {
         bookDao: BookDao(db),
         chapterDao: ChapterDao(db),
         sourceDao: BookSourceDao(db),
+        // 嵌入時書籤與標註也存在這個庫：宿主照 watchByBook 同步到自己的後端，
+        // 開書時再把後端的紀錄灌回來（upsertAll）。
+        bookmarkDao: BookmarkDao(db),
+        highlightDao: HighlightDao(db),
         embeddedContentLoader: embeddedContentLoader,
         currentChineseConvert: () => settings.chineseConvert,
         currentShowIllustrations: () =>
