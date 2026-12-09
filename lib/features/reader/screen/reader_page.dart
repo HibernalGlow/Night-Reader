@@ -81,6 +81,7 @@ class ReaderPage extends StatefulWidget {
     this.onExit,
     this.onToggleDayNight,
     this.onOpenChapters,
+    this.onToggleTts,
     this.enableDiskCache = true,
     this.initialControlsVisible = false,
   });
@@ -98,6 +99,7 @@ class ReaderPage extends StatefulWidget {
   final VoidCallback? onExit;
   final VoidCallback? onToggleDayNight;
   final VoidCallback? onOpenChapters;
+  final VoidCallback? onToggleTts;
   final bool enableDiskCache;
   final bool initialControlsVisible;
 
@@ -287,7 +289,8 @@ class _ReaderPageState extends State<ReaderPage>
     _info = ValueNotifier<ReaderInfoSnapshot>(_infoSnapshot());
     _coordinator = ReaderPageCoordinator(host: _host, showNotice: _showNotice)
       ..openChapters = _openChapters
-      ..toggleDayNight = _toggleDayNight;
+      ..toggleDayNight = _toggleDayNight
+      ..toggleTts = widget.onToggleTts;
     if (!widget.embedded) {
       _settingsSaveFailures = _host.settings.saveFailures.listen(_showNotice);
     }

@@ -58,10 +58,11 @@ class ReaderPageCoordinator {
   final ReaderControllerHost _host;
   final ReaderNoticeSink _showNotice;
 
-  /// 點擊區域的「目錄」「日夜切換」：要用到頁面的抽屜與主題，由頁面接上，
-  /// 和閱讀選單的同名按鈕做同一件事。
+  /// 點擊區域的「目錄」「日夜切換」「朗讀」：要用到頁面的抽屜、主題或宿主朗讀，
+  /// 由頁面接上，和閱讀選單的同名按鈕做同一件事。
   VoidCallback? openChapters;
   VoidCallback? toggleDayNight;
+  VoidCallback? toggleTts;
 
   /// 拖動條跨檔位的預覽跳轉防抖：快速滑過多個檔位時只跳最後停留者。
   static const Duration _scrubPreviewDebounce = Duration(milliseconds: 180);
@@ -98,7 +99,11 @@ class ReaderPageCoordinator {
         unawaited(jumpRelativeChapter(-1));
         return;
       case ReaderTapAction.toggleTts:
-        unawaited(_host.tts?.toggle());
+        if (toggleTts != null) {
+          toggleTts!();
+        } else {
+          unawaited(_host.tts?.toggle());
+        }
         return;
       case ReaderTapAction.openChapters:
         openChapters?.call();
