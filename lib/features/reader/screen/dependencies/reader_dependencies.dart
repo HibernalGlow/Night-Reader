@@ -29,6 +29,7 @@ class ReaderDependencies {
     int Function()? currentChineseConvert,
     bool Function()? currentShowIllustrations,
     ReaderSkeletonPageStore? skeletonPages,
+    this.embeddedContentLoader,
   }) : initialChapters = List<BookChapter>.from(initialChapters),
        bookDao = bookDao ?? getIt<BookDao>(),
        chapterDao = chapterDao ?? getIt<ChapterDao>(),
@@ -70,6 +71,7 @@ class ReaderDependencies {
   final BookSourceService service;
   final int Function() currentChineseConvert;
   final bool Function() currentShowIllustrations;
+  final ReaderEmbeddedContentLoader? embeddedContentLoader;
 
   /// 開書骨架照著畫的上一頁紀錄（ADR 0024）；沒有偏好設定時不記。
   final ReaderSkeletonPageStore? skeletonPages;
@@ -91,6 +93,7 @@ class ReaderDependencies {
       currentChineseConvert: currentChineseConvert,
       currentShowIllustrations: currentShowIllustrations,
       onReplaceRuleDisabled: onReplaceRuleDisabled,
+      embeddedContentLoader: embeddedContentLoader,
     );
   }
 }

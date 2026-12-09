@@ -20,7 +20,10 @@ import 'package:night_reader/shared/navigation/status_bar.dart';
 import 'package:night_reader/shared/navigation/transition_settled.dart';
 import 'package:night_reader/features/reader/text_view/core/progress_snapshot.dart';
 import 'package:night_reader/features/reader/text_view/reader_text_view.dart';
+import 'package:night_reader/features/reader/chapter/reader_chapter_repository.dart';
+import 'package:night_reader/features/reader/screen/dependencies/reader_dependencies.dart';
 import 'package:night_reader/features/reader/screen/reader_controller_host.dart';
+import 'package:night_reader/features/reader/screen/reader_embedded_host.dart';
 import 'package:night_reader/features/reader/screen/reader_chapter_info.dart';
 import 'package:night_reader/features/reader/screen/reader_change_source.dart';
 import 'package:night_reader/features/reader/screen/reader_borrow_chapter.dart';
@@ -60,17 +63,43 @@ import 'package:night_reader/core/chinese/ui_language.dart';
 import 'package:night_reader/features/reader/features/tts/reader_tts_phase.dart';
 import 'package:night_reader/features/reader/features/tts/reader_tts_highlight.dart';
 
+export 'package:night_reader/features/reader/screen/reader_embedded_host.dart';
+
 class ReaderPage extends StatefulWidget {
   const ReaderPage({
     super.key,
     required this.book,
     this.openTarget,
     this.initialChapters = const <BookChapter>[],
+    this.embedded = false,
+    this.embeddedContentLoader,
+    this.dependencies,
+    this.shellBuilder,
+    this.backgroundColor,
+    this.textColor,
+    this.infoColor,
+    this.onExit,
+    this.onToggleDayNight,
+    this.onOpenChapters,
+    this.enableDiskCache = true,
+    this.initialControlsVisible = false,
   });
 
   final Book book;
   final ReaderOpenTarget? openTarget;
   final List<BookChapter> initialChapters;
+  final bool embedded;
+  final ReaderEmbeddedContentLoader? embeddedContentLoader;
+  final ReaderDependencies? dependencies;
+  final ReaderEmbeddedShellBuilder? shellBuilder;
+  final Color? backgroundColor;
+  final Color? textColor;
+  final Color? infoColor;
+  final VoidCallback? onExit;
+  final VoidCallback? onToggleDayNight;
+  final VoidCallback? onOpenChapters;
+  final bool enableDiskCache;
+  final bool initialControlsVisible;
 
   @override
   State<ReaderPage> createState() => _ReaderPageState();
@@ -120,11 +149,11 @@ class _ReaderPageState extends State<ReaderPage>
     showNotice: _showNotice,
     retire: () {
       _host.retire();
-      _progressSync.retire();
+      _progressSync?.retire();
     },
     resume: () {
       _host.resume();
-      _progressSync.resume();
+      _progressSync?.resume();
     },
   );
 
@@ -152,7 +181,7 @@ class _ReaderPageState extends State<ReaderPage>
     runtime: () => _host.runtime,
     chineseConvert: () => _host.settings.chineseConvert,
   );
-  late final ReaderProgressSync _progressSync;
+  ReaderProgressSync? _progressSync;
 
   final ValueNotifier<ProgressSnapshot?> _progress =
       ValueNotifier<ProgressSnapshot?>(null);
@@ -230,12 +259,14 @@ class _ReaderPageState extends State<ReaderPage>
   );
 
   /// 閱讀器開著時，開 App 或還原備份的清理不動這本書（[BooksInUse]）。
-  late final BookInUse _inUse;
+  BookInUse? _inUse;
 
   @override
   void initState() {
     super.initState();
-    _inUse = BooksInUse.hold(widget.book.bookUrl);
+    if (!widget.embedded) {
+      _inUse = BooksInUse.hold(widget.book.bookUrl);
+    }
     _host = ReaderControllerHost(
       book: widget.book,
       initialChapters: widget.initialChapters,
@@ -243,22 +274,35 @@ class _ReaderPageState extends State<ReaderPage>
       entrance: _entrance.future,
       onChanged: _handleControllerChanged,
       isMounted: () => mounted,
-      openLocation: (runtime) => _progressSync.openLocation(runtime),
+      openLocation: widget.embedded
+          ? null
+          : (runtime) => _progressSync!.openLocation(runtime),
+      embedded: widget.embedded,
+      embeddedContentLoader: widget.embeddedContentLoader,
+      customDependencies: widget.dependencies,
     );
+    if (widget.initialControlsVisible) {
+      _host.menu.showControls();
+    }
     _info = ValueNotifier<ReaderInfoSnapshot>(_infoSnapshot());
     _coordinator = ReaderPageCoordinator(host: _host, showNotice: _showNotice)
       ..openChapters = _openChapters
       ..toggleDayNight = _toggleDayNight;
-    _settingsSaveFailures = _host.settings.saveFailures.listen(_showNotice);
+    if (!widget.embedded) {
+      _settingsSaveFailures = _host.settings.saveFailures.listen(_showNotice);
+    }
     _hostNotices = _host.notices.listen(_showNotice);
-    _progressSync = ReaderProgressSync(
-      book: widget.book,
-      runtime: () => _host.runtime,
-      onProgressSuggestion: _showSyncHint,
-      bookDao: _host.dependencies.bookDao,
-      openTarget: widget.openTarget,
-    )..start();
-    unawaited(_host.opened.then((_) => _progressSync.bookOpened()));
+    if (!widget.embedded) {
+      final progressSync = ReaderProgressSync(
+        book: widget.book,
+        runtime: () => _host.runtime,
+        onProgressSuggestion: _showSyncHint,
+        bookDao: _host.dependencies.bookDao,
+        openTarget: widget.openTarget,
+      )..start();
+      _progressSync = progressSync;
+      unawaited(_host.opened.then((_) => progressSync.bookOpened()));
+    }
     _host.menu.controlsVisible.addListener(_dismissSyncHintOnMenu);
     _progress.addListener(_dismissSyncHintIfMoved);
     WidgetsBinding.instance.addObserver(this);
@@ -278,6 +322,10 @@ class _ReaderPageState extends State<ReaderPage>
   /// 開書的換頁動畫與骨架淡入都播完才放行載入：載入在主執行緒上的工作
   /// 不和這兩段動畫搶同一幀。系統關閉動畫時骨架直接到位，只等換頁。
   Future<void> _awaitEntrance() async {
+    if (widget.embedded) {
+      if (!_entrance.isCompleted) _entrance.complete();
+      return;
+    }
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
     if (!reduceMotion) unawaited(_skeletonFadeIn.forward());
     await Future.wait([
@@ -310,7 +358,7 @@ class _ReaderPageState extends State<ReaderPage>
     _skeletonBreath.dispose();
     unawaited(_settingsSaveFailures?.cancel());
     unawaited(_hostNotices?.cancel());
-    _menuPages.dispose();
+    if (!widget.embedded) _menuPages.dispose();
     _coordinator.dispose();
     _progress.dispose();
     _info.dispose();
@@ -320,10 +368,10 @@ class _ReaderPageState extends State<ReaderPage>
     _titleRevision.dispose();
     _host.menu.controlsVisible.removeListener(_dismissSyncHintOnMenu);
     // 在 runtime 釋放前：存好最後的位置再上傳。
-    _progressSync.dispose();
+    _progressSync?.dispose();
     _host.dispose();
     _skeletonFadeIn.dispose();
-    _inUse.release();
+    _inUse?.release();
     super.dispose();
   }
 
@@ -367,7 +415,7 @@ class _ReaderPageState extends State<ReaderPage>
   void _handleControllerChanged() {
     if (_disposing) return;
     _dismissSyncHintIfMoved();
-    _remedy.drainNotice();
+    if (!widget.embedded) _remedy.drainNotice();
     _coordinator.maybeFollowTtsHighlight();
     _syncPageStructure();
     _syncMenuStatus();
@@ -562,95 +610,135 @@ class _ReaderPageState extends State<ReaderPage>
       ),
     );
 
+    final bgColor = widget.backgroundColor ?? palette.readerBackground;
+    final fgColor = widget.textColor ?? palette.readerText;
+    final subtleColor = widget.infoColor ?? palette.readerInfo;
+    final shellBuilder = widget.shellBuilder;
+
     // 閱讀頁框架的幾何只跟這些值走：字號、行距、亮度與朗讀狀態都各自往下
     // 聽，不重建選單與頁首頁尾。
-    Widget tree = _Select<_ShellInputs>(
-      listenable: settings,
-      select: () => (
-        hideStatusBar: settings.hideStatusBar,
-        headerInfo: settings.headerInfo,
-        footerInfo: settings.footerInfo,
-        paddingHorizontal: settings.paddingHorizontalFor(width),
-        paddingTop: settings.paddingTop,
-        paddingBottom: settings.paddingBottom,
-        footerOffset: settings.footerOffset,
-        infoFontSize: settings.infoFontSize,
-        edgeFade: settings.edgeFade,
-      ),
-      builder: (context, input, _) => ReaderPageShell(
-        book: widget.book,
-        content: content,
-        chapterPanel: chapterPanel,
-        chapterPanelController: _chapterPanel,
-        backgroundColor: palette.readerBackground,
-        infoColor: palette.readerInfo,
-        textColor: palette.readerText,
-        controlsVisible: menu.controlsVisible,
-        showReadTitleAddition: settings.showReadTitleAddition,
-        info: _info,
-        originName: widget.book.originName,
-        onOpenOrigin: widget.book.isLocal ? null : _openChapterWeb,
-        progressListenable: _progress,
-        navigation: navigation,
-        menuStatus: _menuStatus,
-        hideStatusBar: input.hideStatusBar,
-        headerInfo: input.headerInfo,
-        footerInfo: input.footerInfo,
-        paddingHorizontal: input.paddingHorizontal,
-        menuInset: _menuInset,
-        paddingTop: input.paddingTop,
-        paddingBottom: input.paddingBottom,
-        footerOffset: input.footerOffset,
-        infoFontSize: input.infoFontSize,
-        edgeFade: input.edgeFade,
-        topCutoutExtent: _topCutoutExtent,
-        dayNightIcon: isDarkBackground
-            ? Icons.light_mode_rounded
-            : Icons.dark_mode_rounded,
-        dayNightTooltip: isDarkBackground ? '切換淺色模式' : '切換深色模式',
-        onExitIntent: _handleExitIntent,
-        onSystemBack: _handleSystemBack,
-        onMore: () => unawaited(_menuPages.showMore()),
-        onOpenDrawer: _openChapters,
-        onTts: () => _menuPages.openPanel(_menuPages.showTts),
-        onTimedTts: () => unawaited(_host.tts?.toggleTimed()),
-        onInterface: () => _menuPages.openPanel(
-          () => ReaderSettingsSheets.showInterfaceSettings(context, settings),
-        ),
-        onSettings: () => unawaited(_menuPages.openReadingPreferences()),
-        onAutoPage: _coordinator.toggleAutoPage,
-        onToggleDayNight: _toggleDayNight,
-        onReplaceRule: () =>
-            _menuPages.openPanel(() => _coordinator.openReplaceRule(context)),
-        onAutoPageSettings: () =>
-            unawaited(_menuPages.openReadingPreferences()),
-        onReplaceRuleSettings: () =>
-            unawaited(_menuPages.openReplaceRulePage()),
-        onStopTts: () => unawaited(_host.tts?.stop()),
-        onDayNightSettings: () => unawaited(
-          _menuPages.openSettingsPage(const AppearanceSettingsPage()),
-        ),
-        onShowControls: menu.showControls,
-        onDismissControls: menu.dismissControls,
-        onPrevChapter: () => unawaited(_coordinator.jumpRelativeChapter(-1)),
-        onNextChapter: () => unawaited(_coordinator.jumpRelativeChapter(1)),
-        onScrubStart: menu.onScrubStart,
-        onScrubbing: (percent) {
-          menu.onScrubbing(percent);
-          _coordinator.previewChapterPercent(percent);
-        },
-        onScrubEnd: (percent) {
-          final drag = menu.onScrubEnd(percent);
-          unawaited(_commitScrub(percent, drag));
-        },
-        brightnessControl: ReaderDeviceChannel.supportsWindowBrightness
-            ? _ReaderBrightnessBar(settings: settings)
-            : null,
-        onMenuHidden: _menuPages.menusHidden,
-        onChapterPanelChanged: (open) => _drawerOpen.value = open,
-        onChapterPanelClosed: _handleDrawerClosed,
-      ),
-    );
+    Widget tree = shellBuilder != null
+        ? shellBuilder(
+            context,
+            ReaderEmbeddedShellScope(
+              book: widget.book,
+              content: content,
+              host: _host,
+              coordinator: _coordinator,
+              progress: _progress,
+              controlsVisible: menu.controlsVisible,
+              info: _info,
+              menuStatus: _menuStatus,
+              navigation: navigation,
+              backgroundColor: bgColor,
+              textColor: fgColor,
+              infoColor: subtleColor,
+              onExit: _handleExitIntent,
+              onToggleDayNight: _toggleDayNight,
+              onOpenInterfaceSettings: () => _menuPages.openPanel(
+                () => ReaderSettingsSheets.showInterfaceSettings(
+                  context,
+                  settings,
+                ),
+              ),
+              onOpenReadingPreferences: () =>
+                  unawaited(_menuPages.openReadingPreferences()),
+              onOpenTtsPanel: () => _menuPages.openPanel(_menuPages.showTts),
+            ),
+          )
+        : _Select<_ShellInputs>(
+            listenable: settings,
+            select: () => (
+              hideStatusBar: settings.hideStatusBar,
+              headerInfo: settings.headerInfo,
+              footerInfo: settings.footerInfo,
+              paddingHorizontal: settings.paddingHorizontalFor(width),
+              paddingTop: settings.paddingTop,
+              paddingBottom: settings.paddingBottom,
+              footerOffset: settings.footerOffset,
+              infoFontSize: settings.infoFontSize,
+              edgeFade: settings.edgeFade,
+            ),
+            builder: (context, input, _) => ReaderPageShell(
+              book: widget.book,
+              content: content,
+              chapterPanel: chapterPanel,
+              chapterPanelController: _chapterPanel,
+              backgroundColor: bgColor,
+              infoColor: subtleColor,
+              textColor: fgColor,
+              controlsVisible: menu.controlsVisible,
+              showReadTitleAddition: settings.showReadTitleAddition,
+              info: _info,
+              originName: widget.book.originName,
+              onOpenOrigin: widget.book.isLocal ? null : _openChapterWeb,
+              progressListenable: _progress,
+              navigation: navigation,
+              menuStatus: _menuStatus,
+              hideStatusBar: input.hideStatusBar,
+              headerInfo: input.headerInfo,
+              footerInfo: input.footerInfo,
+              paddingHorizontal: input.paddingHorizontal,
+              menuInset: _menuInset,
+              paddingTop: input.paddingTop,
+              paddingBottom: input.paddingBottom,
+              footerOffset: input.footerOffset,
+              infoFontSize: input.infoFontSize,
+              edgeFade: input.edgeFade,
+              topCutoutExtent: _topCutoutExtent,
+              dayNightIcon: isDarkBackground
+                  ? Icons.light_mode_rounded
+                  : Icons.dark_mode_rounded,
+              dayNightTooltip: isDarkBackground ? '切換淺色模式' : '切換深色模式',
+              onExitIntent: _handleExitIntent,
+              onSystemBack: _handleSystemBack,
+              onMore: () => unawaited(_menuPages.showMore()),
+              onOpenDrawer: _openChapters,
+              onTts: () => _menuPages.openPanel(_menuPages.showTts),
+              onTimedTts: () => unawaited(_host.tts?.toggleTimed()),
+              onInterface: () => _menuPages.openPanel(
+                () => ReaderSettingsSheets.showInterfaceSettings(
+                  context,
+                  settings,
+                ),
+              ),
+              onSettings: () => unawaited(_menuPages.openReadingPreferences()),
+              onAutoPage: _coordinator.toggleAutoPage,
+              onToggleDayNight: _toggleDayNight,
+              onReplaceRule: () => _menuPages.openPanel(
+                () => _coordinator.openReplaceRule(context),
+              ),
+              onAutoPageSettings: () =>
+                  unawaited(_menuPages.openReadingPreferences()),
+              onReplaceRuleSettings: () =>
+                  unawaited(_menuPages.openReplaceRulePage()),
+              onStopTts: () => unawaited(_host.tts?.stop()),
+              onDayNightSettings: () => unawaited(
+                _menuPages.openSettingsPage(const AppearanceSettingsPage()),
+              ),
+              onShowControls: menu.showControls,
+              onDismissControls: menu.dismissControls,
+              onPrevChapter: () =>
+                  unawaited(_coordinator.jumpRelativeChapter(-1)),
+              onNextChapter: () =>
+                  unawaited(_coordinator.jumpRelativeChapter(1)),
+              onScrubStart: menu.onScrubStart,
+              onScrubbing: (percent) {
+                menu.onScrubbing(percent);
+                _coordinator.previewChapterPercent(percent);
+              },
+              onScrubEnd: (percent) {
+                final drag = menu.onScrubEnd(percent);
+                unawaited(_commitScrub(percent, drag));
+              },
+              brightnessControl: ReaderDeviceChannel.supportsWindowBrightness
+                  ? _ReaderBrightnessBar(settings: settings)
+                  : null,
+              onMenuHidden: _menuPages.menusHidden,
+              onChapterPanelChanged: (open) => _drawerOpen.value = open,
+              onChapterPanelClosed: _handleDrawerClosed,
+            ),
+          );
 
     tree = SharedSkeletonBreathScope(breath: _skeletonBreath, child: tree);
     tree = _Select<double>(
@@ -686,6 +774,9 @@ class _ReaderPageState extends State<ReaderPage>
       ),
       child: tree,
     );
+    if (widget.embedded) {
+      return tree;
+    }
     tree = _Select<_WindowSettingsState>(
       listenable: settings,
       select: () => (
@@ -756,8 +847,8 @@ class _ReaderPageState extends State<ReaderPage>
             ReaderTextView(
               skeletonBreath: _skeletonBreath,
               runtime: runtime,
-              backgroundColor: palette.readerBackground,
-              textColor: palette.readerText,
+              backgroundColor: widget.backgroundColor ?? palette.readerBackground,
+              textColor: widget.textColor ?? palette.readerText,
               style: style,
               viewportController: _host.viewportController,
               ttsHighlight: signals.ttsHighlight,
@@ -797,37 +888,49 @@ class _ReaderPageState extends State<ReaderPage>
               skeletonPages: _host.dependencies.skeletonPages,
               pageTurnOverlap: signals.pageTurnOverlap,
               pageTurnDuration: signals.pageTurnDuration,
+              enableDiskCache: widget.enableDiskCache,
             ),
             // 取不到正文的按鈕列只淡入、不移動（docs/design/motion.md）；
             // 直接插進去的話，紙掀開的那一幀會突然多出一整排按鈕。
-            ValueListenableBuilder<ReaderLifecycle?>(
-              valueListenable: _lifecycle,
-              builder: (context, lifecycle, _) => AnimatedSwitcher(
-                duration: AppMotion.fade,
-                switchInCurve: AppMotion.fadeCurve,
-                switchOutCurve: AppMotion.fadeCurve,
-                child: lifecycle == ReaderLifecycle.unavailable
-                    ? Align(
-                        key: const ValueKey('reader-remedy'),
-                        alignment: Alignment.bottomCenter,
-                        child: SafeArea(
-                          minimum: const EdgeInsets.all(24),
-                          child: _remedy.errorActions(runtime),
-                        ),
-                      )
-                    : const SizedBox.shrink(),
+            if (!widget.embedded)
+              ValueListenableBuilder<ReaderLifecycle?>(
+                valueListenable: _lifecycle,
+                builder: (context, lifecycle, _) => AnimatedSwitcher(
+                  duration: AppMotion.fade,
+                  switchInCurve: AppMotion.fadeCurve,
+                  switchOutCurve: AppMotion.fadeCurve,
+                  child: lifecycle == ReaderLifecycle.unavailable
+                      ? Align(
+                          key: const ValueKey('reader-remedy'),
+                          alignment: Alignment.bottomCenter,
+                          child: SafeArea(
+                            minimum: const EdgeInsets.all(24),
+                            child: _remedy.errorActions(runtime),
+                          ),
+                        )
+                      : const SizedBox.shrink(),
+                ),
               ),
-            ),
           ],
         );
       },
     );
   }
 
-  void _openChapters() => _chapterPanel.open();
+  void _openChapters() {
+    if (widget.onOpenChapters != null) {
+      widget.onOpenChapters!();
+      return;
+    }
+    _chapterPanel.open();
+  }
 
   /// 深淺是整個 App 共用的設定，閱讀器切換後其他畫面一併跟著換。
   void _toggleDayNight() {
+    if (widget.onToggleDayNight != null) {
+      widget.onToggleDayNight!();
+      return;
+    }
     final dark = StylePalette.of(context).brightness == Brightness.dark;
     // 暈開中連按時這一下排到暈完才執行，那時閱讀器可能已經關掉：設定先取好。
     final settings = context.read<SettingsProvider>();
@@ -966,6 +1069,14 @@ class _ReaderPageState extends State<ReaderPage>
   }
 
   void _handleExitIntent() {
+    if (widget.embedded) {
+      if (widget.onExit != null) {
+        widget.onExit!();
+      } else {
+        Navigator.of(context).maybePop();
+      }
+      return;
+    }
     unawaited(
       _exitCoordinator.handleExitIntent(
         context: context,

@@ -1,10 +1,16 @@
 import 'dart:async';
 
+import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
+import 'package:night_reader/core/database/app_database.dart';
+import 'package:night_reader/core/database/dao/book_dao.dart';
+import 'package:night_reader/core/database/dao/book_source_dao.dart';
+import 'package:night_reader/core/database/dao/chapter_dao.dart';
 import 'package:night_reader/core/models/book/book.dart';
 import 'package:night_reader/core/diagnostics/app_log_service.dart';
 import 'package:night_reader/core/models/book/book_chapter.dart';
 import 'package:night_reader/core/storage/book_storage_service.dart';
+import 'package:night_reader/features/reader/chapter/reader_chapter_repository.dart';
 import 'package:night_reader/features/reader/screen/dependencies/reader_dependencies.dart';
 import 'package:night_reader/features/reader/screen/latest_only_scheduler.dart';
 import 'package:night_reader/features/reader/features/auto_page/reader_auto_page_controller.dart';
@@ -34,15 +40,36 @@ class ReaderControllerHost {
     required this._onChanged,
     required this._isMounted,
     this._openLocation,
+    this.embedded = false,
+    ReaderEmbeddedContentLoader? embeddedContentLoader,
+    ReaderDependencies? customDependencies,
   }) {
     settings.addListener(_onSettingsChanged);
     menu.controlsVisible.addListener(_onMenuChanged);
-    dependencies = ReaderDependencies(
-      book: book,
-      initialChapters: initialChapters,
-      currentChineseConvert: () => settings.chineseConvert,
-      currentShowIllustrations: () => settings.showIllustrations,
-    );
+    if (customDependencies != null) {
+      dependencies = customDependencies;
+    } else if (embedded || embeddedContentLoader != null) {
+      final db = AppDatabase.forTesting(NativeDatabase.memory());
+      _embeddedDatabase = db;
+      dependencies = ReaderDependencies(
+        book: book,
+        initialChapters: initialChapters,
+        bookDao: BookDao(db),
+        chapterDao: ChapterDao(db),
+        sourceDao: BookSourceDao(db),
+        embeddedContentLoader: embeddedContentLoader,
+        currentChineseConvert: () => settings.chineseConvert,
+        currentShowIllustrations: () =>
+            embeddedContentLoader != null ? true : settings.showIllustrations,
+      );
+    } else {
+      dependencies = ReaderDependencies(
+        book: book,
+        initialChapters: initialChapters,
+        currentChineseConvert: () => settings.chineseConvert,
+        currentShowIllustrations: () => settings.showIllustrations,
+      );
+    }
     bookmarks = ReaderBookmarks(
       book: book,
       dao: dependencies.bookmarkDao,
@@ -66,6 +93,8 @@ class ReaderControllerHost {
   }
 
   late final AppLifecycleListener _lifecycleListener;
+  final bool embedded;
+  AppDatabase? _embeddedDatabase;
 
   final Book book;
   final List<BookChapter> initialChapters;
@@ -223,6 +252,7 @@ class ReaderControllerHost {
       repository: repository,
       bookDao: dependencies.bookDao,
     );
+    if (embedded) progressController.retire();
     final initialLocation = _initialLocationFor(spec);
     final nextRuntime = ReaderRuntime(
       book: book,
@@ -239,8 +269,10 @@ class ReaderControllerHost {
         unawaited(nextRuntime.reloadContentPreservingLocation());
       }
     };
-    final nextTts = ReaderTtsController(runtime: nextRuntime)
-      ..addListener(_onTtsChanged);
+    final nextTts = embedded
+        ? null
+        : (ReaderTtsController(runtime: nextRuntime)
+            ..addListener(_onTtsChanged));
     final nextAutoPage = ReaderAutoPageController(
       runtime: nextRuntime,
       viewportController: viewportController,
@@ -253,7 +285,9 @@ class ReaderControllerHost {
     runtime = nextRuntime;
     tts = nextTts;
     autoPage = nextAutoPage;
-    unawaited(nextTts.loadSettings());
+    if (nextTts != null) {
+      unawaited(nextTts.loadSettings());
+    }
     _openRuntimeAfterEntrance(nextRuntime);
     return nextRuntime;
   }
@@ -469,5 +503,8 @@ class ReaderControllerHost {
     menu.dispose();
     settings.dispose();
     unawaited(_notices.close());
+    if (_embeddedDatabase case final db?) {
+      unawaited(db.close());
+    }
   }
 }
