@@ -22,9 +22,11 @@ import 'package:night_reader/features/reader/viewport/reader_viewport_controller
 
 import 'anchor/anchor_manager.dart';
 import 'core/progress_snapshot.dart';
+
 import 'package:night_reader_kernel/features/reader/text_view/core/text_view_types.dart';
 import 'package:night_reader_kernel/features/reader/text_view/measure/document_index.dart';
 import 'package:night_reader_kernel/features/reader/text_view/measure/measurement_store.dart';
+
 import 'overlay/bookmark_marks.dart';
 import 'overlay/highlight_marks.dart';
 import 'overlay/loading_veil.dart';
@@ -44,8 +46,10 @@ import '../use_cases/coordinators/reader_chapter_navigation_resolver.dart';
 import 'text/chapter_text_window.dart';
 import 'text/text_preprocessor.dart';
 import 'view/admission_controller.dart';
+
 import 'package:night_reader_kernel/features/reader/text_view/view/reader_scroll_controller.dart';
 import 'package:night_reader_kernel/features/reader/text_view/view/reader_scroll_view.dart';
+
 import 'view/viewport_commands.dart';
 
 import 'package:night_reader/core/chinese/ui_language.dart';
@@ -80,6 +84,7 @@ class ReaderTextView extends StatefulWidget {
     this.preprocessor = const TextPreprocessor(),
     this.enableDiskCache = true,
     this.paragraphCacheCapacity = 512,
+    this.scrollPhysics = const ReaderScrollPhysics(),
     this.pageTurnOverlap = 1,
     this.pageTurnDuration = const Duration(milliseconds: 260),
     this.skeletonBreath,
@@ -155,6 +160,7 @@ class ReaderTextView extends StatefulWidget {
   final int paragraphCacheCapacity;
 
   /// 翻頁時上一屏留在畫面上的行數，與捲過一屏要多久。
+  final ScrollPhysics scrollPhysics;
   final int pageTurnOverlap;
   final Duration pageTurnDuration;
 
@@ -171,7 +177,6 @@ class _ReaderTextViewState extends State<ReaderTextView>
     centerKey: const BlockKey(chapterIndex: 0, blockIndex: 0),
   );
   final BudgetGovernor _governor = BudgetGovernor();
-  final ReaderScrollPhysics _physics = const ReaderScrollPhysics();
   late ChapterTextWindow _chapterRepo;
   late final AdmissionController _admission;
   LayoutDiskCache? _diskCache;
@@ -1598,7 +1603,7 @@ class _ReaderTextViewState extends State<ReaderTextView>
               left: textSpec.textPaddingLeft,
               right: textSpec.textPaddingRight,
             ),
-            physics: _physics,
+            physics: widget.scrollPhysics,
             // 跨在上下緣的段落畫到正文區外，閱讀頁框架只露出正文與頁首頁尾
             // 之間那段空隙，並在那裡漸隱（ReaderPageShell）。
             clipBehavior: Clip.none,

@@ -37,6 +37,11 @@ typedef ReaderTestContentLoader = Future<String?> Function(
   BookChapter chapter,
 );
 
+typedef ReaderEmbeddedContentLoader = Future<ReaderContent> Function(
+  int chapterIndex,
+  BookChapter chapter,
+);
+
 /// 開書時目錄換過（本地 EPUB 重轉、TXT 重新分章），開書前拿到的位置（舊
 /// 目錄的座標）換成現在目錄的（[ReaderChapterRepository.takeLocationRefresh]）。
 /// [byPosition] 是照檔案裡的位置換算的（TXT），章名也跟著換了，不能再照舊
@@ -71,6 +76,7 @@ class ReaderChapterRepository {
     bool Function()? currentShowIllustrations,
     this.onReplaceRuleDisabled,
     this.contentLoader,
+    this.embeddedContentLoader,
   }) : bookDao = bookDao ?? getIt<BookDao>(),
        chapterDao = chapterDao ?? getIt<ChapterDao>(),
        replaceDao =
@@ -127,6 +133,9 @@ class ReaderChapterRepository {
   /// unchanged. A supplied loader may hold a chapter future to reproduce a
   /// deterministic in-flight state without changing rendering behaviour.
   final ReaderTestContentLoader? contentLoader;
+
+  /// Host-owned content: never goes through Night Reader book sources.
+  final ReaderEmbeddedContentLoader? embeddedContentLoader;
   final ReaderContentTransformer _contentTransformer =
       const ReaderContentTransformer();
 
@@ -559,6 +568,14 @@ class ReaderChapterRepository {
     final chapter = chapterAt(chapterIndex);
     if (chapter == null) {
       throw const ReaderContentUnavailableException('章節內容載入失敗: 找不到章節');
+    }
+    final external = embeddedContentLoader;
+    if (external != null) {
+      final content = await external(chapterIndex, chapter);
+      if (cacheGeneration == _contentCacheGeneration) {
+        _writeToContentCache(chapterIndex, content, raw: content.plainText);
+      }
+      return content;
     }
     final testLoader = contentLoader;
     if (testLoader != null) {

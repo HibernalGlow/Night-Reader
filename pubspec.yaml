@@ -48,7 +48,7 @@ dependencies:
   html: ^0.15.7
   html_unescape: ^2.0.0
   # EPUB 的 container、OPF、NCX 是嚴格的 XML。
-  xml: ^7.1.0
+  xml: ">=6.6.1 <8.0.0"
 
   # === JSON Path ===
   json_path: ^0.9.0
@@ -119,7 +119,7 @@ dependencies:
   super_sliver_list: ^0.4.1
   get_it: ^9.3.0
   logger: ^2.8.0
-  permission_handler: ^13.0.2
+  permission_handler: ">=11.3.1 <14.0.0"
   # 規則 JS 停住等網路 isolate（ADR 0034）：跨 isolate 的同步信箱。
   native_synchronization: ^0.3.1
   google_sign_in: ^7.2.0

@@ -13,7 +13,6 @@ import 'package:night_reader/features/reader/features/highlight/reader_highlight
 import 'package:night_reader/features/reader/features/menu/reader_menu_controller.dart';
 import 'package:night_reader/features/reader/features/settings/reader_settings_controller.dart';
 import 'package:night_reader/features/reader/features/tts/reader_tts_controller.dart';
-import 'package:night_reader_kernel/features/reader/text_view/layout/reader_paragraph_layout.dart';
 import 'package:night_reader_kernel/features/reader/layout/reader_layout_spec.dart';
 import 'package:night_reader/features/reader/layout/reader_style_preferences.dart';
 import 'package:night_reader_kernel/features/reader/session/reader_location.dart';
@@ -391,51 +390,8 @@ class ReaderControllerHost {
     );
   }
 
-  ReaderLayoutSpec specFromStyle(Size size, ReaderStylePreferences style) {
-    // cellWidth 只描述全形字 advance 的 typography metric。
-    // ReaderLayoutSpec 可用它推導置中的內部 text frame，但不得用它
-    // 裁切或重定義 viewport 擁有的實體 contentWidth。
-    double? measureCell(double letterSpacing) =>
-        const ReaderParagraphLayout().measureCellWidth(
-          fontSize: style.fontSize,
-          letterSpacing: letterSpacing,
-          bold: style.bold,
-          fontFamily: style.fontFamily,
-        );
-    var letterSpacing = style.letterSpacing;
-    var cellWidth = measureCell(letterSpacing);
-    if (style.justify && cellWidth != null) {
-      // 左右對齊：剩下的空隙攤進字距後重量字格，文字框就撐滿內容寬。
-      letterSpacing = ReaderTextLayoutFrame.justifiedLetterSpacing(
-        contentWidth: size.width - style.paddingLeft - style.paddingRight,
-        cellWidth: cellWidth,
-        letterSpacing: letterSpacing,
-      );
-      cellWidth = measureCell(letterSpacing);
-    }
-    return ReaderLayoutSpec.fromViewport(
-      viewportSize: size,
-      cellWidth: cellWidth,
-      style: ReaderLayoutStyle(
-        fontSize: style.fontSize,
-        lineHeight: style.lineHeight,
-        letterSpacing: letterSpacing,
-        paragraphSpacing: style.paragraphSpacing,
-        chapterSpacing: style.chapterSpacing,
-        paddingTop: style.paddingTop,
-        paddingBottom: style.paddingBottom,
-        paddingLeft: style.paddingLeft,
-        paddingRight: style.paddingRight,
-        bold: style.bold,
-        titleBold: style.titleBold,
-        titleCenter: style.titleCenter,
-        fontFamily: style.fontFamily,
-        textIndent: style.textIndent,
-        titleFontSize: style.titleFontSize,
-        titleSpacing: style.titleSpacing,
-      ),
-    );
-  }
+  ReaderLayoutSpec specFromStyle(Size size, ReaderStylePreferences style) =>
+      style.layoutSpecFor(size);
 
   Future<ReaderLocation?> flushProgress() async {
     if (_retired) return null;
