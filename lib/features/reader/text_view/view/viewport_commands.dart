@@ -242,19 +242,28 @@ final class ViewportCommands {
   Future<bool> _continuousScrollBy(double delta) =>
       _enqueueCommand((current) => _continuousScrollByNow(delta, current));
 
-  Future<bool> _moveToNextPage({bool Function()? isWanted}) =>
-      _movePage(forward: true, isWanted: isWanted);
+  Future<bool> _moveToNextPage({
+    bool Function()? isWanted,
+    bool animate = true,
+  }) => _movePage(forward: true, isWanted: isWanted, animate: animate);
 
-  Future<bool> _moveToPrevPage({bool Function()? isWanted}) =>
-      _movePage(forward: false, isWanted: isWanted);
+  Future<bool> _moveToPrevPage({
+    bool Function()? isWanted,
+    bool animate = true,
+  }) => _movePage(forward: false, isWanted: isWanted, animate: animate);
 
   /// 同方向的翻頁動畫還在跑時，這一下直接把目標再往後推一頁、從目前
   /// 位置接著捲，不等前一下停下來；推不了（正文還沒排好）才排隊。
   /// 翻頁後面已經有排隊的命令（例如反方向的一下）時也排隊，照點擊順序
   /// 執行。
-  Future<bool> _movePage({required bool forward, bool Function()? isWanted}) {
+  Future<bool> _movePage({
+    required bool forward,
+    bool Function()? isWanted,
+    bool animate = true,
+  }) {
     final turn = _pageTurn;
-    if (turn != null &&
+    if (animate &&
+        turn != null &&
         turn.forward == forward &&
         _commands.queued <= 1 &&
         turn.isCurrent() &&
@@ -265,6 +274,7 @@ final class ViewportCommands {
     return _enqueueCommand(
       (current) => _movePageNow(
         forward: forward,
+        animate: animate,
         isCurrent: isWanted == null ? current : () => current() && isWanted(),
       ),
     );
@@ -392,6 +402,7 @@ final class ViewportCommands {
   Future<bool> _movePageNow({
     required bool forward,
     required bool Function() isCurrent,
+    bool animate = true,
   }) async {
     if (!isCurrent()) return false;
     final distance = _pageTurnDistance();
@@ -429,19 +440,24 @@ final class ViewportCommands {
     );
     _pageTurn = turn;
     try {
-      turn.animation = position.animatePageTo(
-        target,
-        duration: _pageTurnDuration(),
-        curve: Curves.easeOutCubic,
-      );
-      // 連點會換掉 turn.animation；等到最後一段動畫結束才算翻完。
-      while (true) {
-        final animation = turn.animation;
-        await animation;
-        if (!isCurrent()) return turn.finish(false);
-        if (identical(animation, turn.animation)) break;
+      if (!animate) {
+        position.jumpTo(target);
+        _pageTurn = null;
+      } else {
+        turn.animation = position.animatePageTo(
+          target,
+          duration: _pageTurnDuration(),
+          curve: Curves.easeOutCubic,
+        );
+        // 連點會換掉 turn.animation；等到最後一段動畫結束才算翻完。
+        while (true) {
+          final animation = turn.animation;
+          await animation;
+          if (!isCurrent()) return turn.finish(false);
+          if (identical(animation, turn.animation)) break;
+        }
+        _pageTurn = null;
       }
-      _pageTurn = null;
       // 沒停在目標上代表手指拖動接手了；位置歸使用者，由拖動結束時儲存。
       if (!controller.hasClients ||
           (position.pixels - turn.target).abs() >= minimumViewportMovement) {

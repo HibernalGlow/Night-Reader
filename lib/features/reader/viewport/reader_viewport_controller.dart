@@ -4,6 +4,7 @@ typedef ReaderViewportDeltaCommand = Future<bool> Function(double delta);
 /// 就不要）：翻頁要等正文排好時，等的期間不成立就不翻。
 typedef ReaderViewportPageCommand = Future<bool> Function({
   bool Function()? isWanted,
+  bool animate,
 });
 typedef ReaderViewportSettleCommand = Future<void> Function();
 

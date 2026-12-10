@@ -63,6 +63,9 @@ class ReaderPageCoordinator {
   VoidCallback? openChapters;
   VoidCallback? toggleDayNight;
   VoidCallback? toggleTts;
+  Future<void> Function({required bool forward})? turnPage;
+  VoidCallback? onNextChapter;
+  VoidCallback? onPrevChapter;
 
   /// 拖動條跨檔位的預覽跳轉防抖：快速滑過多個檔位時只跳最後停留者。
   static const Duration _scrubPreviewDebounce = Duration(milliseconds: 180);
@@ -132,6 +135,16 @@ class ReaderPageCoordinator {
       // 這一側還有章卻沒有目標，表示剩下的都是付費章節（ADR 0057）。
       final neighbor = current + delta.sign;
       final paidAhead = neighbor >= 0 && neighbor < runtime.chapterCount;
+      if (!paidAhead) {
+        if (delta > 0 && onNextChapter != null) {
+          onNextChapter!();
+          return;
+        }
+        if (delta < 0 && onPrevChapter != null) {
+          onPrevChapter!();
+          return;
+        }
+      }
       _showNotice(
         paidAhead
             ? lockedChapterNotice
@@ -777,14 +790,26 @@ class ReaderPageCoordinator {
   }
 
   /// 音量鍵翻頁：音量下是下一頁、音量上是上一頁。
-  Future<void> movePage({required bool forward}) => _movePage(forward: forward);
+  Future<void> movePage({required bool forward, bool animate = true}) =>
+      _movePageNow(forward: forward, animate: animate);
 
   Future<void> _movePage({required bool forward}) async {
+    if (turnPage != null) {
+      await turnPage!(forward: forward);
+      return;
+    }
+    await _movePageNow(forward: forward, animate: true);
+  }
+
+  Future<void> _movePageNow({
+    required bool forward,
+    required bool animate,
+  }) async {
     final command = forward
         ? _host.viewportController.moveToNextPage
         : _host.viewportController.moveToPrevPage;
     if (command == null) return;
-    await command();
+    await command(animate: animate);
   }
 }
 

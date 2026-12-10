@@ -20,6 +20,8 @@ import 'package:night_reader/shared/navigation/status_bar.dart';
 import 'package:night_reader/shared/navigation/transition_settled.dart';
 import 'package:night_reader/features/reader/text_view/core/progress_snapshot.dart';
 import 'package:night_reader/features/reader/text_view/reader_text_view.dart';
+import 'package:night_reader_kernel/features/reader/text_view/view/reader_scroll_view.dart'
+    show ReaderScrollPhysics;
 import 'package:night_reader/features/reader/chapter/reader_chapter_repository.dart';
 import 'package:night_reader/features/reader/screen/dependencies/reader_dependencies.dart';
 import 'package:night_reader/features/reader/screen/reader_controller_host.dart';
@@ -82,8 +84,12 @@ class ReaderPage extends StatefulWidget {
     this.onToggleDayNight,
     this.onOpenChapters,
     this.onToggleTts,
+    this.onTurnPage,
+    this.onNextChapter,
+    this.onPrevChapter,
     this.enableDiskCache = true,
     this.initialControlsVisible = false,
+    this.scrollPhysics,
   });
 
   final Book book;
@@ -100,8 +106,15 @@ class ReaderPage extends StatefulWidget {
   final VoidCallback? onToggleDayNight;
   final VoidCallback? onOpenChapters;
   final VoidCallback? onToggleTts;
+  final Future<void> Function({required bool forward})? onTurnPage;
+  final VoidCallback? onNextChapter;
+  final VoidCallback? onPrevChapter;
   final bool enableDiskCache;
   final bool initialControlsVisible;
+
+  /// 嵌入方可改正文捲動物理：左右分頁時傳 [NeverScrollableScrollPhysics]，
+  /// 由宿主用翻頁命令換頁。null 時維持原版 [ReaderScrollPhysics]。
+  final ScrollPhysics? scrollPhysics;
 
   @override
   State<ReaderPage> createState() => _ReaderPageState();
@@ -290,7 +303,10 @@ class _ReaderPageState extends State<ReaderPage>
     _coordinator = ReaderPageCoordinator(host: _host, showNotice: _showNotice)
       ..openChapters = _openChapters
       ..toggleDayNight = _toggleDayNight
-      ..toggleTts = widget.onToggleTts;
+      ..toggleTts = widget.onToggleTts
+      ..turnPage = widget.onTurnPage
+      ..onNextChapter = widget.onNextChapter
+      ..onPrevChapter = widget.onPrevChapter;
     if (!widget.embedded) {
       _settingsSaveFailures = _host.settings.saveFailures.listen(_showNotice);
     }
@@ -892,6 +908,8 @@ class _ReaderPageState extends State<ReaderPage>
               pageTurnOverlap: signals.pageTurnOverlap,
               pageTurnDuration: signals.pageTurnDuration,
               enableDiskCache: widget.enableDiskCache,
+              scrollPhysics:
+                  widget.scrollPhysics ?? const ReaderScrollPhysics(),
             ),
             // 取不到正文的按鈕列只淡入、不移動（docs/design/motion.md）；
             // 直接插進去的話，紙掀開的那一幀會突然多出一整排按鈕。
