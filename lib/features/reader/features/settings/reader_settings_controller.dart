@@ -27,13 +27,18 @@ class ReaderSettingsController extends ChangeNotifier {
   /// （例如還原進來的值型別不對）就用預設值，閱讀器照樣打開。
   ReaderSettingsController({
     this._prefsRepository = const ReaderPrefsRepository(),
+    this.persistToDisk = true,
   }) {
-    try {
-      final prefs = getIt<SharedPreferences>();
-      _prefsRepository.migrate(prefs);
-      _persisted = _prefsRepository.read(prefs);
-    } catch (error, stackTrace) {
-      AppLog.e('閱讀設定讀取失敗: $error', error: error, stackTrace: stackTrace);
+    if (persistToDisk) {
+      try {
+        final prefs = getIt<SharedPreferences>();
+        _prefsRepository.migrate(prefs);
+        _persisted = _prefsRepository.read(prefs);
+      } catch (error, stackTrace) {
+        AppLog.e('閱讀設定讀取失敗: $error', error: error, stackTrace: stackTrace);
+        _persisted = ReaderPrefsSnapshot.defaults();
+      }
+    } else {
       _persisted = ReaderPrefsSnapshot.defaults();
     }
     _initFromCache(_persisted);
@@ -64,6 +69,7 @@ class ReaderSettingsController extends ChangeNotifier {
   static const double maxTitleSpacing = ReaderPrefsRepository.maxTitleSpacing;
 
   final ReaderPrefsRepository _prefsRepository;
+  final bool persistToDisk;
 
   double fontSize = ReaderPrefsSnapshot.defaults().fontSize;
   double titleFontSize = ReaderPrefsSnapshot.defaults().titleFontSize;
@@ -216,6 +222,10 @@ class ReaderSettingsController extends ChangeNotifier {
     onSaved,
     required void Function(ReaderPrefsSnapshot persisted) restore,
   }) {
+    if (!persistToDisk) {
+      _persisted = onSaved(_persisted);
+      return;
+    }
     final generation = (_saveGenerations[field] ?? 0) + 1;
     _saveGenerations[field] = generation;
     unawaited(
@@ -733,7 +743,21 @@ class ReaderSettingsController extends ChangeNotifier {
 
   void setClickAction(int zone, int action) {
     if (zone < 0 || zone >= clickActions.length) return;
+    if (clickActions[zone] == action) return;
     _setClickActions(List<int>.from(clickActions)..[zone] = action);
+  }
+
+  void setClickActions(List<int> actions) {
+    if (actions.length != clickActions.length) return;
+    var changed = false;
+    for (var i = 0; i < actions.length; i++) {
+      if (clickActions[i] != actions[i]) {
+        changed = true;
+        break;
+      }
+    }
+    if (!changed) return;
+    _setClickActions(List<int>.from(actions));
   }
 
   void resetClickActions() {

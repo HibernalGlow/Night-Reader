@@ -116,7 +116,9 @@ class ReaderControllerHost {
   final VoidCallback _onChanged;
   final bool Function() _isMounted;
 
-  final ReaderSettingsController settings = ReaderSettingsController();
+  late final ReaderSettingsController settings = ReaderSettingsController(
+    persistToDisk: !embedded,
+  );
   final ReaderMenuController menu = ReaderMenuController();
   final ReaderViewportController viewportController =
       ReaderViewportController();
